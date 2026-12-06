@@ -30,10 +30,38 @@ const customRules = {
   },
 };
 
+const domainBarrelScopeRule = {
+  files: ['packages/server/src/domains/*/index.ts'],
+  // Companies y Profiles son módulos de persistencia (solo modelos Sequelize y
+  // relaciones, sin Controllers ni Routes). Userprofiles no tiene rutas propias
+  // (dominio de asociación). Ninguno de los tres tiene Controllers, así que no
+  // reintroducen el ciclo con @server/Infrastructure.
+  ignores: [
+    'packages/server/src/domains/Companies/index.ts',
+    'packages/server/src/domains/Profiles/index.ts',
+    'packages/server/src/domains/Userprofiles/index.ts',
+  ],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        paths: [
+          {
+            name: './Infrastructure',
+            message:
+              "El index.ts público de un dominio solo puede re-exportar './Infrastructure/Routes'. Re-exportar './Infrastructure' completo expone Controllers/Database a otros dominios y recrea el ciclo con @server/Infrastructure.",
+          },
+        ],
+      },
+    ],
+  },
+};
+
 export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   ignores,
   eslintPluginPrettierRecommended,
   customRules,
+  domainBarrelScopeRule,
 );

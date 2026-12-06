@@ -3,7 +3,7 @@ import { UserRoutes } from '@server/domains/Users';
 import { router, trpcExpress, createContext } from '../trpc';
 import { AuthRoutes } from '@server/domains/Auth';
 import { PermissionsRoutes } from '@server/domains/Permissions';
-import { OwnersysRoutes } from '@server/domains/Ownersyss';
+import { OwnersysRoutes } from '@server/domains/Ownersys';
 import { ThemeRoutes } from '@server/domains/Themes';
 
 const MainRouter = () => {

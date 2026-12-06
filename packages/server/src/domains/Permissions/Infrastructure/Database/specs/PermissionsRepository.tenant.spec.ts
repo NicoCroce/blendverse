@@ -6,7 +6,9 @@ const m = vi.hoisted(() => ({
   ur: { findOne: vi.fn(), create: vi.fn(), destroy: vi.fn() },
 }));
 
-vi.mock('@server/domains/Users', () => ({ UserModel: m.user }));
+vi.mock('@server/domains/Users/Infrastructure/Database/Users.model', () => ({
+  UserModel: m.user,
+}));
 vi.mock('../Roles.model', () => ({ RolesModel: m.roles }));
 vi.mock('../Permissions.model', () => ({ PermissionsModel: {} }));
 vi.mock('../Users_Roles.model', () => ({ Users_RolesModel: m.ur }));

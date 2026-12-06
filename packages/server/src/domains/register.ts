@@ -1,7 +1,7 @@
 import { userApp } from './Users';
 import { authApp } from './Auth';
 import { permissionsApp } from './Permissions';
-import { ownersysApp } from './Ownersyss';
+import { ownersysApp } from './Ownersys';
 import { userprofileApp } from './Userprofiles';
 import { themeApp } from './Themes';
 

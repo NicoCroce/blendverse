@@ -18,7 +18,7 @@ import {
 
 import { UserModel } from './Users.model';
 import { CompaniesModel } from '@server/domains/Companies/Infrastructure';
-import { RolesModel } from '@server/domains/Permissions';
+import { RolesModel } from '@server/domains/Permissions/Infrastructure/Database/Roles.model';
 import { AppError, ISelect, TransformToSelect } from '@server/Application';
 import { TenantAwareRepository } from '@server/Infrastructure/Database/TenantAwareRepository';
 import { PaginationImplementation } from '@server/Infrastructure/utils/pagination';

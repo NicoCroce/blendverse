@@ -5,12 +5,21 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: {
+    // cambia en cada build, se usa para invalidar los datos persistidos
+    __APP_VERSION__: JSON.stringify(Date.now().toString()),
+  },
   plugins: [
     react(),
     VitePWA({
+      // activa las nuevas versiones sin preguntar al usuario
+      registerType: 'autoUpdate',
       // add this to cache all the imports
       workbox: {
         globPatterns: ['**/*'],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
       },
       // add this to cache all the
       // static assets in the public folder

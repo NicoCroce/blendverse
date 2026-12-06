@@ -1,4 +1,4 @@
-﻿import { OwnersysModel } from '@server/domains/Ownersyss';
+﻿import { OwnersysModel } from '@server/domains/Ownersys/Infrastructure/Database/Ownersys.model';
 import { sequelize } from '@server/Infrastructure';
 import {
   DataTypes,
