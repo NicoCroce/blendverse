@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Op } from 'sequelize';
+import { AppError, RequestContext } from '@server/Application';
+import { TenantAwareRepository } from '@server/Infrastructure/Database/TenantAwareRepository';
 import { UserModel } from '@server/domains/Users';
 import {
   IAssociateUserToRoleRepository,
@@ -19,8 +21,33 @@ import { PermissionsModel } from './Permissions.model';
 import { Users_RolesModel } from './Users_Roles.model';
 
 export class PermissionsRepositoryImplementation
+  extends TenantAwareRepository
   implements PermissionsRepository
 {
+  /**
+   * `usuarios_roles` no tiene id_propietario: se verifica que el usuario
+   * pertenezca al tenant del request. Roles y permisos son catálogos globales.
+   */
+  private async userBelongsToTenant(
+    userId: number,
+    requestContext?: RequestContext,
+  ): Promise<boolean> {
+    const ownerId = this.requireOwnerId(requestContext);
+    const user = await UserModel.findOne({
+      where: { id: userId, id_propietario: ownerId },
+    });
+    return !!user;
+  }
+
+  private async assertUserInTenant(
+    userId: number,
+    requestContext?: RequestContext,
+  ): Promise<void> {
+    if (!(await this.userBelongsToTenant(userId, requestContext))) {
+      throw new AppError('Record not found', 404, 'NOT_FOUND');
+    }
+  }
+
   async getRoles(_params: IGetRolesRepository): Promise<Roles[]> {
     const roles = await RolesModel.findAll();
 
@@ -36,7 +63,11 @@ export class PermissionsRepositoryImplementation
 
   async getRoleByUserId({
     userId,
+    requestContext,
   }: IGetRoleByUserIdRepository): Promise<Roles | null> {
+    if (!(await this.userBelongsToTenant(userId, requestContext))) {
+      return null;
+    }
     const userRole = await Users_RolesModel.findOne({
       where: { id_usuario: userId },
     });
@@ -91,10 +122,11 @@ export class PermissionsRepositoryImplementation
   async getPermissionsByUser({
     requestContext,
   }: IGetPermissionsByUserRepository): Promise<string[]> {
+    const ownerId = this.requireOwnerId(requestContext);
     const userId = requestContext.values.userId;
 
     const user = await UserModel.findOne({
-      where: { id: userId },
+      where: { id: userId, id_propietario: ownerId },
       include: [
         {
           model: RolesModel,
@@ -127,7 +159,10 @@ export class PermissionsRepositoryImplementation
   async associateUserToRole({
     userId,
     role,
+    requestContext,
   }: IAssociateUserToRoleRepository): Promise<void> {
+    await this.assertUserInTenant(userId, requestContext);
+
     // Buscar si ya existe una relación entre el usuario y un rol
     const existingRelation = await Users_RolesModel.findOne({
       where: { id_usuario: userId },
@@ -157,7 +192,10 @@ export class PermissionsRepositoryImplementation
 
   async dissociateUserToRole({
     userId,
+    requestContext,
   }: IDissociateUserToRoleRepository): Promise<void> {
+    await this.assertUserInTenant(userId, requestContext);
+
     await Users_RolesModel.destroy({
       where: { id_usuario: userId },
     });
@@ -165,7 +203,12 @@ export class PermissionsRepositoryImplementation
 
   async getRoleByUser({
     userId,
+    requestContext,
   }: IGetRoleByUserRepository): Promise<string | null> {
+    if (!(await this.userBelongsToTenant(userId, requestContext))) {
+      return null;
+    }
+
     const foundRole = await Users_RolesModel.findOne({
       where: { id_usuario: userId },
     });

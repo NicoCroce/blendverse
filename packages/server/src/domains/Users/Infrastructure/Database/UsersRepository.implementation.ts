@@ -19,10 +19,14 @@ import {
 import { UserModel } from './Users.model';
 import { CompaniesModel } from '@server/domains/Companies/Infrastructure';
 import { RolesModel } from '@server/domains/Permissions';
-import { ISelect, TransformToSelect } from '@server/Application';
+import { AppError, ISelect, TransformToSelect } from '@server/Application';
+import { TenantAwareRepository } from '@server/Infrastructure/Database/TenantAwareRepository';
 import { PaginationImplementation } from '@server/Infrastructure/utils/pagination';
 
-export class UsersRepositoryImplementation implements UserRepository {
+export class UsersRepositoryImplementation
+  extends TenantAwareRepository
+  implements UserRepository
+{
   async getUsers({
     filters,
     requestContext,
@@ -30,18 +34,16 @@ export class UsersRepositoryImplementation implements UserRepository {
     // Usar la utilidad de paginación.
     const { limit, offset, createPaginatedResponse } =
       PaginationImplementation(filters);
-    const ownerId = requestContext?.values.ownerId;
+    const ownerId = this.requireOwnerId(requestContext);
 
-    const whereClause: { [key: string]: unknown } = {};
+    const whereClause: { [key: string]: unknown } = {
+      id_propietario: ownerId,
+    };
 
     if (filters?.name) {
       whereClause.nombre = {
         [Op.substring]: filters.name,
       };
-    }
-
-    if (ownerId) {
-      whereClause.id_propietario = ownerId;
     }
 
     const { count, rows } = await UserModel.findAndCountAll({
@@ -71,6 +73,10 @@ export class UsersRepositoryImplementation implements UserRepository {
   }
 
   async registerUser({ user }: IRegisterUserRepository): Promise<User> {
+    // El tenant sale del usuario (lo setea RegisterUser desde requestContext).
+    if (!user.values.ownerId) {
+      throw new AppError('Tenant no identificado', 401, 'UNAUTHORIZED');
+    }
     const newUser = await UserModel.create({
       nombre: user.values.name,
       apellido: '',
@@ -91,11 +97,11 @@ export class UsersRepositoryImplementation implements UserRepository {
     id,
     requestContext,
   }: IGetUserRepository): Promise<User | null> {
-    const whereClause: { [key: string]: unknown } = { id };
-
-    if (requestContext?.values.ownerId) {
-      whereClause.id_propietario = requestContext.values.ownerId;
-    }
+    const ownerId = this.requireOwnerId(requestContext);
+    const whereClause: { [key: string]: unknown } = {
+      id,
+      id_propietario: ownerId,
+    };
 
     const userFound = await UserModel.findOne({ where: whereClause });
     if (!userFound) {
@@ -110,6 +116,7 @@ export class UsersRepositoryImplementation implements UserRepository {
     });
   }
 
+  // Exento de tenant: se usa en login/registro, antes de que exista sesión.
   async validateUser({
     mail,
     id,
@@ -148,11 +155,11 @@ export class UsersRepositoryImplementation implements UserRepository {
     requestContext,
   }: IUpdateUserRepository): Promise<number | null> {
     const { id, mail, name } = user.values;
-    const whereClause: { [key: string]: unknown } = { id };
-
-    if (requestContext?.values.ownerId) {
-      whereClause.id_propietario = requestContext.values.ownerId;
-    }
+    const ownerId = this.requireOwnerId(requestContext);
+    const whereClause: { [key: string]: unknown } = {
+      id,
+      id_propietario: ownerId,
+    };
 
     const rowsAffected = await UserModel.update(
       { nombre: name, email: mail },
@@ -167,11 +174,11 @@ export class UsersRepositoryImplementation implements UserRepository {
     id,
     requestContext,
   }: IDeleteUserRepository): Promise<number | null> {
-    const whereClause: { [key: string]: unknown } = { id };
-
-    if (requestContext?.values.ownerId) {
-      whereClause.id_propietario = requestContext.values.ownerId;
-    }
+    const ownerId = this.requireOwnerId(requestContext);
+    const whereClause: { [key: string]: unknown } = {
+      id,
+      id_propietario: ownerId,
+    };
 
     const rowsAffected = await UserModel.destroy({ where: whereClause });
     if (rowsAffected === 0) return null;
@@ -182,12 +189,12 @@ export class UsersRepositoryImplementation implements UserRepository {
     password,
     requestContext,
   }: IChangePasswordRepository): Promise<void | null> {
+    const ownerId = this.requireOwnerId(requestContext);
     const id = requestContext.values.userId;
-    const whereClause: { [key: string]: unknown } = { id };
-
-    if (requestContext.values.ownerId) {
-      whereClause.id_propietario = requestContext.values.ownerId;
-    }
+    const whereClause: { [key: string]: unknown } = {
+      id,
+      id_propietario: ownerId,
+    };
 
     const rowsAffected = await UserModel.update(
       { clave: password, renovar_clave: false },
@@ -199,14 +206,10 @@ export class UsersRepositoryImplementation implements UserRepository {
   async getSelectUser({
     requestContext,
   }: IGetSelectUserRepository): Promise<ISelect[]> {
-    const whereClause: { [key: string]: unknown } = {};
-    const {
-      values: { ownerId },
-    } = requestContext;
-
-    if (ownerId) {
-      whereClause.id_propietario = ownerId;
-    }
+    const ownerId = this.requireOwnerId(requestContext);
+    const whereClause: { [key: string]: unknown } = {
+      id_propietario: ownerId,
+    };
     const data = await UserModel.findAll({
       attributes: ['id', 'nombre'],
       where: whereClause,
@@ -220,17 +223,12 @@ export class UsersRepositoryImplementation implements UserRepository {
     userIds,
     requestContext,
   }: IGetEmailsByUsersIdRepository): Promise<string[]> {
-    const {
-      values: { ownerId },
-    } = requestContext;
+    const ownerId = this.requireOwnerId(requestContext);
 
     const whereClause: { [key: string]: unknown } = {
       id: userIds,
+      id_propietario: ownerId,
     };
-
-    if (ownerId) {
-      whereClause.id_propietario = ownerId;
-    }
 
     const users = await UserModel.findAll({
       attributes: ['email'],
@@ -242,6 +240,7 @@ export class UsersRepositoryImplementation implements UserRepository {
       .filter((email) => email && email.trim() !== '');
   }
 
+  // Exento de tenant: recupero de contraseña, sin sesión.
   async renewPassword(params: IRenewPasswordRepository): Promise<void | null> {
     const { mail, password } = params;
 

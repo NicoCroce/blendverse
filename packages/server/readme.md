@@ -389,17 +389,28 @@ Awilix inyecta las dependencias por nombre de parámetro del constructor, resolv
 
 ## Procedimiento protegido
 
-`protectedProcedure` es un middleware de tRPC que verifica el JWT y extrae `userId` + `ownerId` del token, inyectándolos en el `RequestContext` para cada solicitud:
+`protectedProcedure` es un middleware de tRPC que verifica el JWT y extrae `userId` + `ownerId` del token. Como `ownerId` es `readonly`, crea un `RequestContext` nuevo con la identidad verificada para cada solicitud:
 
 ```typescript
 const protectedProcedure = t.procedure.use(async (opts) => {
   const token = verifyTokenInHeader(ctx.cookies);
   const { id: userId, ownerId } = await verifyToken(token);
-  ctx.requestContext.setUserId(userId);
-  ctx.requestContext.setOwerId(ownerId);
-  return opts.next({ ctx });
+  const verifiedRequestContext = new RequestContext(
+    userId,
+    ctx.requestContext.values.requestId,
+    ownerId,
+  );
+  return opts.next({
+    ctx: { res: ctx.res, requestContext: verifiedRequestContext },
+  });
 });
 ```
+
+## Aislamiento multi-tenant
+
+- El tenant (`id_propietario`) **nunca** viene del cliente: se toma siempre de `requestContext.values.ownerId` (JWT verificado). Los schemas Zod de entrada no deben declararlo.
+- Los repositorios multi-tenant extienden `TenantAwareRepository` (`Infrastructure/Database/TenantAwareRepository.ts`): `tenantCreate` inyecta el tenant y `tenantUpdate`/`tenantDelete` devuelven `AppError` 404 si el registro no existe o es de otro tenant (prevención de IDOR).
+- Las tablas hijas sin `id_propietario` (p. ej. `usuarios_perfiles`) se filtran a través de su tabla padre con `include` + `where: { id_propietario }` + `required: true`.
 
 ## Error handling
 

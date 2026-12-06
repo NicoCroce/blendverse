@@ -18,7 +18,7 @@ export const createContext = ({
   const requestContext = new RequestContext(
     _requestContext.userId,
     _requestContext.requestId,
-    123,
+    0, // placeholder: protectedProcedure lo reemplaza por el ownerId verificado del JWT
   );
 
   logger.info('\n\n=================================\n');
@@ -77,13 +77,18 @@ const protectedProcedure = t.procedure.use(async function isAuthed(opts) {
 
   const userId = dataToken.id;
   const ownerId = dataToken.ownerId;
-  ctx.requestContext.setUserId(userId);
-  ctx.requestContext.setOwerId(ownerId);
+
+  // ownerId es readonly: se crea un RequestContext nuevo con la identidad verificada
+  const verifiedRequestContext = new RequestContext(
+    userId,
+    ctx.requestContext.values.requestId,
+    ownerId,
+  );
 
   return opts.next({
     ctx: {
       res: ctx.res,
-      requestContext: ctx.requestContext,
+      requestContext: verifiedRequestContext,
     },
   });
 });
