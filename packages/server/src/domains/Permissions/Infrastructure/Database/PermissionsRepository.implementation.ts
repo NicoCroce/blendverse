@@ -2,7 +2,7 @@
 import { Op } from 'sequelize';
 import { AppError, RequestContext } from '@server/Application';
 import { TenantAwareRepository } from '@server/Infrastructure/Database/TenantAwareRepository';
-import { UserModel } from '@server/domains/Users';
+import { UserModel } from '@server/domains/Users/Infrastructure/Database/Users.model';
 import {
   IAssociateUserToRoleRepository,
   IDissociateUserToRoleRepository,

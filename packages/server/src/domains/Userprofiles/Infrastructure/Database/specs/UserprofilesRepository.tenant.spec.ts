@@ -7,7 +7,9 @@ const m = vi.hoisted(() => ({
 }));
 
 vi.mock('../Userprofile.model', () => ({ UserprofileModel: m.up }));
-vi.mock('@server/domains/Users', () => ({ UserModel: m.user }));
+vi.mock('@server/domains/Users/Infrastructure/Database/Users.model', () => ({
+  UserModel: m.user,
+}));
 vi.mock('@server/domains/Profiles', () => ({ ProfileModel: m.profile }));
 vi.mock('../Relations', () => ({}));
 
