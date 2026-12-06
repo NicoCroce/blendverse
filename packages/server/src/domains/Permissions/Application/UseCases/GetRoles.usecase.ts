@@ -11,6 +11,7 @@ export class GetRoles implements IUseCase<Roles[]> {
     // Obtener el rol del usuario actual
     const userRole = await this.permissionsRepository.getRoleByUserId({
       userId,
+      requestContext,
     });
 
     if (!userRole) {

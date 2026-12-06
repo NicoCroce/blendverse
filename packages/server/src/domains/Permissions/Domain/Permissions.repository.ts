@@ -16,7 +16,7 @@ export interface IGetRoleByUserRepository extends IRequestContext {
   userId: number;
 }
 
-export interface IGetRoleByUserIdRepository {
+export interface IGetRoleByUserIdRepository extends IRequestContext {
   userId: number;
 }
 

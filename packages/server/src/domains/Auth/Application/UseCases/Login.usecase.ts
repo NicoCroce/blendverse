@@ -1,4 +1,4 @@
-import { executeUseCase, IUseCase } from '@server/Application';
+import { executeUseCase, IUseCase, RequestContext } from '@server/Application';
 import { generateToken } from '@server/Infrastructure/utils/JWT';
 import { IExecuteResponse, Ilogin } from '../auth.types';
 import { User, ValidateUserPassword } from '@server/domains/Users';
@@ -42,7 +42,13 @@ export class Login implements IUseCase<IExecuteResponse> {
     const rol = await executeUseCase({
       useCase: this._getRoleByUser,
       input: id,
-      requestContext,
+      // Login es público: el ctx original no trae tenant. El ownerId sale del
+      // usuario ya validado contra la DB, nunca del input.
+      requestContext: new RequestContext(
+        id,
+        requestContext.values.requestId,
+        ownerId,
+      ),
     });
 
     const data = {

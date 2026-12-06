@@ -27,7 +27,10 @@ describe('GetRoles usecase', () => {
     const result = await useCase.execute({ requestContext });
 
     expect(result).toBe(roles);
-    expect(repository.getRoleByUserId).toHaveBeenCalledWith({ userId: 5 });
+    expect(repository.getRoleByUserId).toHaveBeenCalledWith({
+      userId: 5,
+      requestContext,
+    });
     expect(repository.getRolesByMaxHierarchy).toHaveBeenCalledWith({
       maxHierarchy: 1,
     });
