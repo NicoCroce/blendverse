@@ -11,9 +11,21 @@ vi.mock('../../Hooks', () => ({
   useGetUsers: useGetUsersMock,
 }));
 
-vi.mock(
-  '@app/Application/Components/Organisms/DataCollection/DataCollection',
-  () => ({
+vi.mock('@blendverse/design', async (importOriginal) => {
+  const DataTable = ({ data }: { data: unknown[] }) => (
+    <table data-testid="data-table">
+      <tbody>
+        <tr>
+          <td>{data.length}</td>
+        </tr>
+      </tbody>
+    </table>
+  );
+  const Skeleton = () => <div data-testid="data-table-skeleton" />;
+  Skeleton.displayName = 'DataTable.Skeleton';
+  DataTable.Skeleton = Skeleton;
+  return {
+    ...(await importOriginal<typeof import('@blendverse/design')>()),
     DataCollection: ({
       data,
       isLoading,
@@ -29,27 +41,9 @@ vi.mock(
         <div data-testid="table-slot">{table}</div>
       </div>
     ),
-  }),
-);
-
-vi.mock(
-  '@app/Application/Components/Organisms/DataCollection/DataTable',
-  () => {
-    const DataTable = ({ data }: { data: unknown[] }) => (
-      <table data-testid="data-table">
-        <tbody>
-          <tr>
-            <td>{data.length}</td>
-          </tr>
-        </tbody>
-      </table>
-    );
-    const Skeleton = () => <div data-testid="data-table-skeleton" />;
-    Skeleton.displayName = 'DataTable.Skeleton';
-    DataTable.Skeleton = Skeleton;
-    return { DataTable };
-  },
-);
+    DataTable,
+  };
+});
 
 vi.mock('../ListUsers/UserCard', () => {
   const UserCard = () => <div data-testid="user-card" />;

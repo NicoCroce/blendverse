@@ -1,3 +1,5 @@
 packages:
   - 'packages/app'
   - 'packages/server'
+minimumReleaseAgeExclude:
+  - '@macrosistemassa/design@0.2.0'

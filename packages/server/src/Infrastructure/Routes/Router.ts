@@ -5,6 +5,7 @@ import { AuthRoutes } from '@server/domains/Auth';
 import { PermissionsRoutes } from '@server/domains/Permissions';
 import { OwnersysRoutes } from '@server/domains/Ownersys';
 import { ThemeRoutes } from '@server/domains/Themes';
+import { FeaturesRoutes } from '@server/domains/Features';
 
 const MainRouter = () => {
   const AllRouters = {
@@ -13,6 +14,7 @@ const MainRouter = () => {
     ...AuthRoutes(),
     ...PermissionsRoutes(),
     ...ThemeRoutes(),
+    ...FeaturesRoutes(),
   };
   return router(AllRouters);
 };

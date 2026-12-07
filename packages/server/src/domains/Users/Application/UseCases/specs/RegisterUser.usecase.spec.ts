@@ -26,9 +26,13 @@ vi.mock('@server/domains/Permissions', () => ({
 vi.mock('@server/domains/Userprofiles', () => ({
   AssociateUserToProfile: class AssociateUserToProfile {},
 }));
-vi.mock('@server/Application/Adapters/EmailSender', () => ({
-  EmailSender: { sendMail: vi.fn() },
-  emailTemplates: { registerUser: vi.fn(() => ({ subject: '', html: '' })) },
+vi.mock('@server/Infrastructure/utils/Email', () => ({
+  MailNotificationService: class {
+    send = vi.fn();
+  },
+  emailTemplates: {
+    newUserRegistration: vi.fn(() => ({ subject: '', html: '' })),
+  },
 }));
 
 import { executeUseCase } from '@server/Application';

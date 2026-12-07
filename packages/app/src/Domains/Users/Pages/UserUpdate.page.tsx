@@ -1,5 +1,5 @@
 import { Page, Text } from '@app/Application';
-import { Card } from '@app/Application/Components/ui/card';
+import { Card } from '@blendverse/design/ui/card';
 import { UserForm } from '../Components';
 import { useGetUser } from '../Hooks';
 import { useNavigate, useParams } from 'react-router-dom';

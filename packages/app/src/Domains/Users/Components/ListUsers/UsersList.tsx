@@ -1,5 +1,4 @@
-import { DataTable } from '@app/Application/Components/Organisms/DataCollection/DataTable';
-import { DataCollection } from '@app/Application/Components/Organisms/DataCollection/DataCollection';
+import { DataTable, DataCollection } from '@blendverse/design';
 import { useGetUsers } from '../../Hooks';
 import { columns } from './ColumnsUsersTable';
 import { initPagination } from '@app/Application';

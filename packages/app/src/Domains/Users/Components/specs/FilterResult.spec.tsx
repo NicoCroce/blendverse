@@ -20,7 +20,7 @@ vi.mock('@app/Application', () => ({
   }) => <div className={className}>{children}</div>,
 }));
 
-vi.mock('@app/Application/Components/ui/badge', () => ({
+vi.mock('@blendverse/design/ui/badge', () => ({
   Badge: ({
     children,
     onClick,
@@ -38,7 +38,10 @@ vi.mock('@fortawesome/react-fontawesome', () => ({
   FontAwesomeIcon: () => null,
 }));
 
-vi.mock('@fortawesome/free-solid-svg-icons', () => ({
+vi.mock('@fortawesome/free-solid-svg-icons', async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import('@fortawesome/free-solid-svg-icons')
+  >()),
   faClose: {},
 }));
 

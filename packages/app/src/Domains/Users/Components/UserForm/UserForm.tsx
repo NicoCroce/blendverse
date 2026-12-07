@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { useAddUser, useUpdateUser } from '../../Hooks';
 import { z } from 'zod';
-import { Form } from '@app/Application/Components/ui/form';
+import { Form } from '@blendverse/design/ui/form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,

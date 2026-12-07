@@ -20,7 +20,10 @@ vi.mock('@fortawesome/react-fontawesome', () => ({
   FontAwesomeIcon: () => null,
 }));
 
-vi.mock('@fortawesome/free-solid-svg-icons', () => ({
+vi.mock('@fortawesome/free-solid-svg-icons', async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import('@fortawesome/free-solid-svg-icons')
+  >()),
   faEye: {},
   faEyeSlash: {},
   faSpinner: {},

@@ -87,12 +87,11 @@ packages/server/src/
 │   │   └── ISelect.ts
 │   └── Utils/
 │       ├── Date.ts
-│       ├── LoadImages.ts
-│       └── Email/
-│           ├── EmailSender.ts      # Envío de emails vía Nodemailer
-│           └── EmailsTemplates.ts  # Plantillas HTML de emails
+│       └── LoadImages.ts
 ├── Infrastructure/                 # Configuración global de infraestructura
 │   ├── Middlewares.ts              # Middlewares Express (CORS, cookies, etc.)
+│   ├── Scheduler/                  # Registro genérico de tareas programadas (node-cron)
+│   ├── utils/Email/                # EmailSender, MailNotificationService, Templates, smtp.config
 │   ├── Auth/
 │   │   └── Auth.ts                 # Middleware de verificación de token
 │   ├── Database/
@@ -134,18 +133,29 @@ packages/server/src/
 
 Cada dominio sigue la estructura `Domain/ → Application/ → Infrastructure/`.
 
-| Dominio          | Descripción                           | Use Cases destacados                                                                                                                                                |
-| ---------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Auth**         | Login, restaurar y renovar contraseña | `Login`, `RestorePassword`, `RenewPasswordAuth`, `ValidateUserPassword`                                                                                             |
-| **Users**        | CRUD completo de usuarios             | `GetUsers`, `GetUser`, `RegisterUser`, `UpdateUser`, `DeleteUser`, `ChangePassword`, `GetSelectUser`, `GetEmailsByUsersId`, `ValidateUserPassword`, `RenewPassword` |
-| **Permissions**  | Roles y permisos por usuario          | `GetRoles`, `GetPermissions`, `GetRoleByUser`, `GetPermissionsByUser`, `AssociateUserToRole`                                                                        |
-| **Themes**       | Temas visuales del sistema            | `GetAllThemes`, `GetTheme`                                                                                                                                          |
-| **Ownersys**     | Datos del tenant/propietario          | `GetOwnersys`, `GetOwnerTheme`, `ChangeTheme`                                                                                                                       |
-| **Userprofiles** | Asociación usuario–perfil             | `GetAllProfilesByUser`, `AssociateUserToProfile`                                                                                                                    |
-| **Companies**    | Modelo de empresa (solo DB)           | —                                                                                                                                                                   |
-| **Profiles**     | Modelo de perfil (solo DB)            | —                                                                                                                                                                   |
+| Dominio          | Descripción                                            | Use Cases destacados                                                                                                                                                |
+| ---------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Auth**         | Login, restaurar y renovar contraseña                  | `Login`, `RestorePassword`, `RenewPasswordAuth`, `ValidateUserPassword`                                                                                             |
+| **Users**        | CRUD completo de usuarios                              | `GetUsers`, `GetUser`, `RegisterUser`, `UpdateUser`, `DeleteUser`, `ChangePassword`, `GetSelectUser`, `GetEmailsByUsersId`, `ValidateUserPassword`, `RenewPassword` |
+| **Permissions**  | Roles y permisos por usuario                           | `GetRoles`, `GetPermissions`, `GetRoleByUser`, `GetPermissionsByUser`, `AssociateUserToRole`                                                                        |
+| **Features**     | Funcionalidades por empresa con excepción por empleado | `IsCompanyFeatureEnabled`, `IsUserFeatureEnabled`, `IsFeatureEnabled`, `GetFeatureEmployees`, `SetFeatureEmployees`                                                 |
+| **Themes**       | Temas visuales del sistema                             | `GetAllThemes`, `GetTheme`                                                                                                                                          |
+| **Ownersys**     | Datos del tenant/propietario                           | `GetOwnersys`, `GetOwnerTheme`, `ChangeTheme`                                                                                                                       |
+| **Userprofiles** | Asociación usuario–perfil                              | `GetAllProfilesByUser`, `AssociateUserToProfile`                                                                                                                    |
+| **Companies**    | Modelo de empresa (solo DB)                            | —                                                                                                                                                                   |
+| **Profiles**     | Modelo de perfil (solo DB)                             | —                                                                                                                                                                   |
 
 ---
+
+# Funcionalidades por empresa (Features)
+
+Mecanismo genérico para habilitar una funcionalidad por empresa y restringirla a ciertos empleados. La plantilla no trae códigos de negocio.
+
+- **Tablas** (`scripts/sql/2026-12-06-funcionalidades.sql`): `Funcionalidades` (catálogo), `Propietarios_funcionalidades` (qué empresa la tiene) y `Usuarios_funcionalidades` (excepciones por empleado; `habilitado = false` deshabilita). Sin excepción, un empleado de una empresa habilitada la tiene.
+- **Correr el SQL a mano ANTES de desplegar** (no hay migraciones automáticas). Es idempotente (`CREATE TABLE IF NOT EXISTS`) y no inserta funcionalidades.
+- **Agregar una funcionalidad**: declarar su código en `FEATURE_CODES` (`domains/Features/Domain/Features.constants.ts`), insertarla en `Funcionalidades` y vincularla a las empresas en `Propietarios_funcionalidades`.
+- **Condicionar un permiso**: mapear `código de permiso → código de funcionalidad` en `PERMISSION_FEATURES` (`domains/Permissions/Domain/Permissions.constants.ts`). `GetPermissionsByUser` omite el permiso si el usuario no tiene la funcionalidad. Con el mapa vacío no consulta funcionalidades.
+- **tRPC** (todo protegido; el tenant sale siempre de `requestContext`): `features.isEnabled` (estado para la empresa y el usuario), `features.getEmployees` y `features.setEmployees`. Estos dos exigen el permiso `features-admin` (`FEATURES_ADMIN_PERMISSION`), que debe existir en `permisos` y asignarse a los roles administradores.
 
 # Responsabilidades de cada capa
 
@@ -459,3 +469,38 @@ Contratos y utilidades transversales a todos los dominios:
 | **cors**          | ^2.8.5        | Middleware CORS para Express            |
 | **cookie-parser** | ^1.4.6        | Parsing de cookies en Express           |
 | **uuid**          | ^10.0.0       | Generación de identificadores únicos    |
+
+---
+
+# Emails y tareas programadas
+
+## Emails
+
+Código en `src/Infrastructure/utils/Email/`:
+
+- `Config/smtp.config.ts`: lee la config SMTP del entorno (`EMAIL_SMTPSERVER`, `EMAIL_SMTPPORT` (587 por defecto), `EMAIL_SMTPUSER`, `EMAIL_SMTPPASSWORD`, opcional `EMAIL_FROM_NAME`). Sin credenciales en el código.
+- `EmailSender.ts`: envío SMTP con nodemailer.
+- `Templates/<caso>.template.ts`: funciones puras `(data) => { subject, html }` que usan el layout de `Templates/shared.ts`. Se registran en `emailTemplates` (`Templates/index.ts`). Incluye `generic` (título + cuerpo + botón opcional) y `newUserRegistration`.
+- `MailNotificationService`: `send({ to, template })` (y `sendBatch`).
+
+```ts
+import {
+  MailNotificationService,
+  emailTemplates,
+} from '@server/Infrastructure/utils/Email';
+
+await new MailNotificationService().send({
+  to: 'user@example.com',
+  template: emailTemplates.generic({
+    subject: 'Hola',
+    title: 'Hola',
+    body: 'Texto',
+  }),
+});
+```
+
+Para un caso nuevo: crear `Templates/<caso>.template.ts`, tipar su data en `Templates/types.ts` y registrarlo en `emailTemplates`.
+
+## Tareas programadas
+
+`src/Infrastructure/Scheduler/` ofrece `registerScheduledJob({ name, cron, timezone?, run })` y `startScheduledJobs()` (node-cron). Un job que lanza error se loguea y no tumba el proceso. El scheduler es opt-in: `src/index.ts` lo arranca solo si `SCHEDULER_ENABLED=true`. No hay jobs registrados por defecto: cada dominio registra los suyos (p. ej. desde su `Infrastructure/Scheduler`) antes de que se inicie.

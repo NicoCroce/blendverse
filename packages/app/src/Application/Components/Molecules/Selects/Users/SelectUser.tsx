@@ -1,6 +1,6 @@
 ﻿import { FieldValues, Path, UseFormReturn } from 'react-hook-form';
 import { useGetUsers } from './Hooks/useGetUsers';
-import { SelectBase } from '../SelectBase';
+import { SelectBase } from '@blendverse/design';
 interface SelectUserProps<T extends FieldValues> {
   name: Path<T>;
   form: UseFormReturn<T>;

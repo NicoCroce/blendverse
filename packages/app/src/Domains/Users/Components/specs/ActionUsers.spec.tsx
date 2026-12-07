@@ -12,7 +12,8 @@ vi.mock('../../Hooks', () => ({
   useDeleteUser: () => ({ mutate: mutateMock }),
 }));
 
-vi.mock('@app/Application/Components/Organisms/EditDelete', () => ({
+vi.mock('@blendverse/design', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@blendverse/design')>()),
   EditDelete: ({
     editPath,
     onDelete,
