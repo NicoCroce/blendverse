@@ -11,7 +11,7 @@ vi.mock('@server/domains/Users/Infrastructure/Database/Users.model', () => ({
 }));
 vi.mock('../Roles.model', () => ({ RolesModel: m.roles }));
 vi.mock('../Permissions.model', () => ({ PermissionsModel: {} }));
-vi.mock('../Users_Roles.model', () => ({ Users_RolesModel: m.ur }));
+vi.mock('../UsersRoles.model', () => ({ UsersRolesModel: m.ur }));
 
 import { RequestContext } from '@server/Application';
 import { PermissionsRepositoryImplementation } from '../PermissionsRepository.implementation';

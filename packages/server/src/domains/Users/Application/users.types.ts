@@ -67,3 +67,7 @@ export interface IValidateUserPassword extends IRequestContext {
     password: string;
   };
 }
+
+export interface ISendNewUserEmail extends IRequestContext {
+  input: { name: string; mail: string };
+}

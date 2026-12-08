@@ -52,3 +52,7 @@ export type ISetFeatureEmployees = IRequestContext & {
 export interface ISetFeatureEmployeesResponse {
   updated: number;
 }
+
+export type IGetManageableCompanyFeatureId = IRequestContext & {
+  input: { feature: FeatureCode };
+};

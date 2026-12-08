@@ -9,9 +9,9 @@ import {
 } from 'sequelize';
 import { PermissionsModel } from './Permissions.model';
 
-export class Users_RolesModel extends Model<
-  InferAttributes<Users_RolesModel>,
-  InferCreationAttributes<Users_RolesModel>
+export class UsersRolesModel extends Model<
+  InferAttributes<UsersRolesModel>,
+  InferCreationAttributes<UsersRolesModel>
 > {
   declare id: CreationOptional<number>;
   declare id_usuario: number;
@@ -22,7 +22,7 @@ export class Users_RolesModel extends Model<
   >;
 }
 
-Users_RolesModel.init(
+UsersRolesModel.init(
   {
     id: {
       type: DataTypes.BIGINT,

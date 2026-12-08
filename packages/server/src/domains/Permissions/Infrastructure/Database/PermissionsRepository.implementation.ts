@@ -18,7 +18,7 @@ import {
 } from '../../Domain';
 import { RolesModel } from './Roles.model';
 import { PermissionsModel } from './Permissions.model';
-import { Users_RolesModel } from './Users_Roles.model';
+import { UsersRolesModel } from './UsersRoles.model';
 
 export class PermissionsRepositoryImplementation
   extends TenantAwareRepository
@@ -68,7 +68,7 @@ export class PermissionsRepositoryImplementation
     if (!(await this.userBelongsToTenant(userId, requestContext))) {
       return null;
     }
-    const userRole = await Users_RolesModel.findOne({
+    const userRole = await UsersRolesModel.findOne({
       where: { id_usuario: userId },
     });
 
@@ -164,7 +164,7 @@ export class PermissionsRepositoryImplementation
     await this.assertUserInTenant(userId, requestContext);
 
     // Buscar si ya existe una relación entre el usuario y un rol
-    const existingRelation = await Users_RolesModel.findOne({
+    const existingRelation = await UsersRolesModel.findOne({
       where: { id_usuario: userId },
     });
 
@@ -183,7 +183,7 @@ export class PermissionsRepositoryImplementation
       }
     } else {
       // Si no tiene un rol asignado, crear una nueva relación
-      await Users_RolesModel.create({
+      await UsersRolesModel.create({
         id_usuario: userId,
         id_rol: newRoleId,
       });
@@ -196,7 +196,7 @@ export class PermissionsRepositoryImplementation
   }: IDissociateUserToRoleRepository): Promise<void> {
     await this.assertUserInTenant(userId, requestContext);
 
-    await Users_RolesModel.destroy({
+    await UsersRolesModel.destroy({
       where: { id_usuario: userId },
     });
   }
@@ -209,7 +209,7 @@ export class PermissionsRepositoryImplementation
       return null;
     }
 
-    const foundRole = await Users_RolesModel.findOne({
+    const foundRole = await UsersRolesModel.findOne({
       where: { id_usuario: userId },
     });
 

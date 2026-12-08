@@ -6,7 +6,7 @@ import {
   RenewPasswordAuth,
 } from './Application/UseCases';
 import { AuthController } from './Infrastructure';
-import { AuthRepositoryImplementation } from './Infrastructure/Repository/AuthRepository.implementation';
+import { AuthRepositoryImplementation } from './Infrastructure/Database/AuthRepository.implementation';
 import { container } from '@server/Infrastructure/di/Container';
 
 export const authApp = {
