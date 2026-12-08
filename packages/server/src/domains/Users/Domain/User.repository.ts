@@ -33,8 +33,7 @@ export interface IChangePasswordRepository extends IRequestContext {
   password: string;
 }
 
-export interface IGetUsersRepositoryResponse
-  extends IPaginationResponse<User[]> {}
+export type IGetUsersRepositoryResponse = IPaginationResponse<User[]>;
 
 export interface IGetSelectUserRepository extends IRequestContext {
   filters?: {

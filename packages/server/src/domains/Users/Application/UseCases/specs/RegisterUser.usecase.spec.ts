@@ -64,6 +64,7 @@ describe('RegisterUser usecase', () => {
       repository as never,
       {} as never,
       {} as never,
+      {} as never,
     );
 
     await expect(
@@ -89,6 +90,7 @@ describe('RegisterUser usecase', () => {
       repository as never,
       {} as never,
       {} as never,
+      {} as never,
     );
 
     await expect(
@@ -106,6 +108,7 @@ describe('RegisterUser usecase', () => {
 
     const useCase = new RegisterUser(
       repository as never,
+      {} as never,
       {} as never,
       {} as never,
     );
@@ -133,6 +136,7 @@ describe('RegisterUser usecase', () => {
 
     const useCase = new RegisterUser(
       repository as never,
+      {} as never,
       {} as never,
       {} as never,
     );

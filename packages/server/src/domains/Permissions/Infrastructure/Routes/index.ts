@@ -1,2 +1,2 @@
-export * from './Permissions.router';
+export * from './Router';
 export * from './Permissions.routes';

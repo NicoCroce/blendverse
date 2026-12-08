@@ -3,6 +3,7 @@ import { container } from '@server/Infrastructure/di/Container';
 import {
   FeaturesService,
   GetFeatureEmployees,
+  GetManageableCompanyFeatureId,
   IsCompanyFeatureEnabled,
   IsFeatureEnabled,
   IsUserFeatureEnabled,
@@ -20,6 +21,7 @@ export const featuresApp = {
   _isCompanyFeatureEnabled: asClass(IsCompanyFeatureEnabled),
   _isUserFeatureEnabled: asClass(IsUserFeatureEnabled),
   _isFeatureEnabled: asClass(IsFeatureEnabled),
+  _getManageableCompanyFeatureId: asClass(GetManageableCompanyFeatureId),
   _getFeatureEmployees: asClass(GetFeatureEmployees),
   _setFeatureEmployees: asClass(SetFeatureEmployees),
 };

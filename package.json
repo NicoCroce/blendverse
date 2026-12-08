@@ -13,6 +13,8 @@
     "app:dev": "pnpm --filter app dev",
     "server:dev": "pnpm --filter server dev",
     "tsc": "tsc --noEmit ./**/src/**/*.ts",
+    "gen": "node scripts/generator/index.mjs",
+    "arch": "node scripts/arch/audit.mjs scan",
     "server:build": "cd packages/server pnpm build",
     "app:build": "cd packages/app pnpm build",
     "build": "pnpm server:build && pnpm app:build",

@@ -5,17 +5,14 @@ import { User } from '../../Domain/User.entity';
 import { IRegisterUser } from '../users.types';
 import { AssociateUserToRole } from '@server/domains/Permissions';
 import { AssociateUserToProfile } from '@server/domains/Userprofiles';
-import {
-  MailNotificationService,
-  emailTemplates,
-} from '@server/Infrastructure/utils/Email';
-import { logger } from '@server/Infrastructure/utils/pino';
+import { SendNewUserEmail } from './SendNewUserEmail.usecase';
 
 export class RegisterUser implements IUseCase<User> {
   constructor(
     private readonly usersRepository: UserRepository,
     private readonly _associateUserToRole: AssociateUserToRole,
     private readonly _associateUserToProfile: AssociateUserToProfile,
+    private readonly _sendNewUserEmail: SendNewUserEmail,
   ) {}
 
   async execute({
@@ -26,14 +23,11 @@ export class RegisterUser implements IUseCase<User> {
       throw new AppError('Las contraseñas son diferentes');
     }
 
-    const _user = await this.usersRepository.validateUser({
-      mail: mail,
+    const existing = await this.usersRepository.validateUser({
+      mail,
       requestContext,
     });
-
-    if (_user) {
-      throw new AppError('El usuario ya existe');
-    }
+    if (existing) throw new AppError('El usuario ya existe', 409);
 
     password = getCryptedPassword(password);
 
@@ -54,9 +48,7 @@ export class RegisterUser implements IUseCase<User> {
 
     const userId = createdUser.values.id;
 
-    if (!userId) {
-      throw new AppError('Error al crear el usuario');
-    }
+    if (!userId) throw new AppError('Error al crear el usuario', 500);
 
     // Asociar rol si se proporcionó
     if (role) {
@@ -64,10 +56,7 @@ export class RegisterUser implements IUseCase<User> {
         await executeUseCase({
           requestContext,
           useCase: this._associateUserToRole,
-          input: {
-            role,
-            userId,
-          },
+          input: { role, userId },
         });
       } catch {
         throw new AppError('No se pudo asignar el rol');
@@ -80,31 +69,18 @@ export class RegisterUser implements IUseCase<User> {
         await executeUseCase({
           requestContext,
           useCase: this._associateUserToProfile,
-          input: {
-            profileId: parseInt(profile),
-            userId,
-          },
+          input: { profileId: parseInt(profile), userId },
         });
       } catch {
         throw new AppError('No se pudo asignar el perfil');
       }
     }
 
-    // Enviar email de notificación al usuario
-    try {
-      await new MailNotificationService().send({
-        to: mail,
-        template: emailTemplates.newUserRegistration({
-          userName: name,
-          userEmail: mail,
-        }),
-      });
-
-      logger.info(`Email de bienvenida enviado a ${mail}`);
-    } catch (error) {
-      logger.error(error, `Error al enviar email de bienvenida a ${mail}:`);
-      // No lanzamos error para que no falle el registro si falla el email
-    }
+    await executeUseCase({
+      requestContext,
+      useCase: this._sendNewUserEmail,
+      input: { name, mail },
+    });
 
     return createdUser;
   }

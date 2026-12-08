@@ -26,6 +26,7 @@ describe('features DI', () => {
     '_isCompanyFeatureEnabled',
     '_isUserFeatureEnabled',
     '_isFeatureEnabled',
+    '_getManageableCompanyFeatureId',
     '_getFeatureEmployees',
     '_setFeatureEmployees',
     '_getPermissionsByUser',
