@@ -6,6 +6,7 @@ import { PermissionsRoutes } from '@server/domains/Permissions';
 import { OwnersysRoutes } from '@server/domains/Ownersys';
 import { ThemeRoutes } from '@server/domains/Themes';
 import { FeaturesRoutes } from '@server/domains/Features';
+// @gen:imports (no borrar: lo usa pnpm gen)
 
 const MainRouter = () => {
   const AllRouters = {
@@ -15,6 +16,7 @@ const MainRouter = () => {
     ...PermissionsRoutes(),
     ...ThemeRoutes(),
     ...FeaturesRoutes(),
+    // @gen:routes (no borrar: lo usa pnpm gen)
   };
   return router(AllRouters);
 };
