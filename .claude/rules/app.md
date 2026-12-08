@@ -9,6 +9,22 @@ Stack: React 19, Vite, tRPC + TanStack Query, React Router, Tailwind v4, React H
 
 Flujo: `Page → Components → Hooks → [Domain].service.ts (tRPC) → server`.
 
+## Estructura del paquete
+
+```
+packages/app/
+├── src/
+│   ├── main.tsx                # Punto de entrada de Vite (lo carga index.html). Único archivo suelto en src/
+│   ├── Application/            # Compartido entre dominios: componentes, hooks, helpers, providers
+│   │   └── Styles/index.css    # Estilos globales y theme de Tailwind
+│   ├── Infrastructure/         # Composición de la app: App.tsx, Routes.tsx
+│   │   └── Services/           # clientApi.ts (tRPC) y queryClient.ts (TanStack Query)
+│   └── Domains/                # Un dominio por carpeta
+└── test/                       # Infraestructura de tests (setup de Vitest, renderWithProviders). Alias @test
+```
+
+No se crean archivos sueltos en `src/` ni carpetas nuevas en su raíz. Los specs de cada archivo van en su `specs/`; en `test/` solo van utilidades compartidas por los tests.
+
 ## Estructura de un dominio
 
 ```

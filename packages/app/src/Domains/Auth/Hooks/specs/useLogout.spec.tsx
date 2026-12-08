@@ -33,7 +33,7 @@ vi.mock('@app/Application/Helpers/Indexdb', () => ({
   }),
 }));
 
-vi.mock('@app/queryClient', () => ({
+vi.mock('@app/Infrastructure/Services/queryClient', () => ({
   queryClient: {
     removeQueries: removeQueriesMock,
     getQueryCache: () => ({
