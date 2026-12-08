@@ -4,6 +4,7 @@ import { permissionsApp } from './Permissions';
 import { ownersysApp } from './Ownersys';
 import { userprofileApp } from './Userprofiles';
 import { themeApp } from './Themes';
+import { featuresApp } from './Features';
 
 export const registerDomains = () => ({
   ...ownersysApp,
@@ -12,4 +13,5 @@ export const registerDomains = () => ({
   ...permissionsApp,
   ...userprofileApp,
   ...themeApp,
+  ...featuresApp,
 });

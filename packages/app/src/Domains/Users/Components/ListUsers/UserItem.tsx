@@ -4,9 +4,9 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@app/Application/Components/ui/card';
+} from '@blendverse/design/ui/card';
 import { TUser } from '../../User.entity';
-import { Badge } from '@app/Application/Components/ui/badge';
+import { Badge } from '@blendverse/design/ui/badge';
 
 interface UserItemProps {
   data: TUser;

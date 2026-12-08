@@ -2,15 +2,24 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { UserCard } from '../UserCard';
 
-const { useMutationMock } = vi.hoisted(() => ({
-  useMutationMock: vi.fn(),
-}));
+const { useMutationMock, DesignText } = vi.hoisted(() => {
+  const Stub = ({
+    children,
+    className,
+  }: {
+    children: React.ReactNode;
+    className?: string;
+  }) => <span className={className}>{children}</span>;
+  Stub.Muted = Stub;
+  Stub.Label = Stub;
+  return { useMutationMock: vi.fn(), DesignText: Stub };
+});
 
 vi.mock('../../../Hooks', () => ({
   useDeleteUser: () => ({ mutate: useMutationMock }),
 }));
 
-vi.mock('@app/Application/Components/ui/card', () => ({
+vi.mock('@blendverse/design/ui/card', () => ({
   Card: ({
     children,
     className,
@@ -24,7 +33,8 @@ vi.mock('@app/Application/Components/ui/card', () => ({
   ),
 }));
 
-vi.mock('@app/Application/Components/Organisms/EditDelete', () => ({
+vi.mock('@blendverse/design', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@blendverse/design')>()),
   EditDelete: ({
     editPath,
     onDelete,
@@ -41,22 +51,7 @@ vi.mock('@app/Application/Components/Organisms/EditDelete', () => ({
       </button>
     </div>
   ),
-}));
-
-vi.mock('@app/Application/Components/Molecules/Text', () => {
-  const Stub = ({
-    children,
-    className,
-  }: {
-    children: React.ReactNode;
-    className?: string;
-  }) => <span className={className}>{children}</span>;
-  Stub.Muted = Stub;
-  Stub.Label = Stub;
-  return { Text: Stub };
-});
-
-vi.mock('@app/Application/Components/Layout/Container', () => ({
+  Text: DesignText,
   Container: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),

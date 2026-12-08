@@ -5,7 +5,10 @@ import { User } from '../../Domain/User.entity';
 import { IRegisterUser } from '../users.types';
 import { AssociateUserToRole } from '@server/domains/Permissions';
 import { AssociateUserToProfile } from '@server/domains/Userprofiles';
-import { EmailSender, emailTemplates } from '@server/Application';
+import {
+  MailNotificationService,
+  emailTemplates,
+} from '@server/Infrastructure/utils/Email';
 import { logger } from '@server/Infrastructure/utils/pino';
 
 export class RegisterUser implements IUseCase<User> {
@@ -89,15 +92,12 @@ export class RegisterUser implements IUseCase<User> {
 
     // Enviar email de notificación al usuario
     try {
-      const emailTemplate = emailTemplates.newUserRegistration({
-        userName: name,
-        userEmail: mail,
-      });
-
-      await EmailSender({
-        to: [mail],
-        subject: emailTemplate.subject,
-        body: emailTemplate.body,
+      await new MailNotificationService().send({
+        to: mail,
+        template: emailTemplates.newUserRegistration({
+          userName: name,
+          userEmail: mail,
+        }),
       });
 
       logger.info(`Email de bienvenida enviado a ${mail}`);

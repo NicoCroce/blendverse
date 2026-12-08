@@ -20,6 +20,13 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    server: {
+      deps: {
+        // El Design System se publica como módulos ES sin empaquetar (imports sin
+        // extensión y CSS): Vitest tiene que transformarlo, no cargarlo con Node.
+        inline: [/@(blendverse|macrosistemassa)[\\/+]design/],
+      },
+    },
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'html'],

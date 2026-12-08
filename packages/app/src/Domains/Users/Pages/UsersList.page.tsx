@@ -1,5 +1,5 @@
 import { UsersList, SearchUser, NewUserButton } from '../Components';
-import { Page } from '@app/Application/Components/Layout/Page';
+import { Page } from '@blendverse/design';
 
 export const UsersListPage = () => {
   return (

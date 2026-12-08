@@ -7,3 +7,4 @@ export * from './permissions';
 export * from './persister';
 export * from './uuid';
 export * from './recovery';
+export * from './imageFiles';

@@ -1,0 +1,28 @@
+import { asClass } from 'awilix';
+import { container } from '@server/Infrastructure/di/Container';
+import {
+  FeaturesService,
+  GetFeatureEmployees,
+  IsCompanyFeatureEnabled,
+  IsFeatureEnabled,
+  IsUserFeatureEnabled,
+  SetFeatureEmployees,
+} from './Application';
+import {
+  FeaturesController,
+  FeaturesRepositoryImplementation,
+} from './Infrastructure';
+
+export const featuresApp = {
+  featuresRepository: asClass(FeaturesRepositoryImplementation),
+  featuresService: asClass(FeaturesService),
+  featuresController: asClass(FeaturesController),
+  _isCompanyFeatureEnabled: asClass(IsCompanyFeatureEnabled),
+  _isUserFeatureEnabled: asClass(IsUserFeatureEnabled),
+  _isFeatureEnabled: asClass(IsFeatureEnabled),
+  _getFeatureEmployees: asClass(GetFeatureEmployees),
+  _setFeatureEmployees: asClass(SetFeatureEmployees),
+};
+
+export const featuresController = () =>
+  container.resolve<FeaturesController>('featuresController');

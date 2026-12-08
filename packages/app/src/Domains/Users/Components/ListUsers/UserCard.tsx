@@ -1,11 +1,9 @@
 import { To } from 'react-router-dom';
-import { Card } from '@app/Application/Components/ui/card';
-import { EditDelete } from '@app/Application/Components/Organisms/EditDelete';
+import { Card } from '@blendverse/design/ui/card';
+import { EditDelete, Text, Container } from '@blendverse/design';
 import { USERS_UPDATE_ROUTE } from '../../Users.routes';
 import { useDeleteUser } from '../../Hooks';
 import { TUser } from '../../User.entity';
-import { Text } from '@app/Application/Components/Molecules/Text';
-import { Container } from '@app/Application/Components/Layout/Container';
 
 export const UserCard = ({ data: user }: { data: TUser }) => {
   const { mutate } = useDeleteUser();

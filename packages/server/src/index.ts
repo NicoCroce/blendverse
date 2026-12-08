@@ -36,11 +36,14 @@ initMiddlewares(app);
 // Lazy load DI registration and routes after initialization
 (async () => {
   const { registerDI } = await import('./Infrastructure/di/register.js');
-  const { InstanceMainRouter } = await import(
-    './Infrastructure/Routes/Router.js'
-  );
+  const { InstanceMainRouter } =
+    await import('./Infrastructure/Routes/Router.js');
 
   registerDI(app);
+
+  // Tareas programadas (opt-in: SCHEDULER_ENABLED=true)
+  const { initScheduler } = await import('./Infrastructure/Scheduler/index.js');
+  initScheduler();
 
   //** Routes */
   InstanceMainRouter(app);
