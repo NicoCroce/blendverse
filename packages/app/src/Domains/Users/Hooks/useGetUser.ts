@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { UsersService } from '../Users.service';
 import { TUser, TUserSearch } from '../User.entity';
 import { useCacheUsers } from './useCacheUsers';
-import { useURLParams } from '@app/Application/Hooks/useURLParams';
+import { useURLParams } from '@blendverse/design';
 
 export const useGetUser = (id?: number) => {
   const { searchParams } = useURLParams<TUserSearch>();

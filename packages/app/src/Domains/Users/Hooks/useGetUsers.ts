@@ -1,4 +1,4 @@
-import { useURLParams } from '@app/Application/Hooks/useURLParams';
+import { useURLParams } from '@blendverse/design';
 import { TUserSearch } from '../User.entity';
 import { UsersService } from '../Users.service';
 

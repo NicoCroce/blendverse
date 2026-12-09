@@ -44,7 +44,7 @@ Contiene todo lo que **no pertenece a un dominio concreto**: componentes reutili
 - `Components/Molecules/` — componentes compuestos reutilizables (FormFields, Selects, DatePicker, Modal, etc.)
 - `Components/Organisms/` — componentes complejos con lógica propia (DataCollection, Combobox, FiltersSheet, PieChart)
 - `Components/ui/` — componentes atómicos de shadcn/ui (Radix UI)
-- `Hooks/` — hooks transversales (useDevice, useGlobalStore, useHasPermission, usePagination, etc.)
+- `Hooks/` — hooks transversales que dependen de la app (useGlobalStore, useHasPermission, usePublicPages, etc.). Los genéricos (useDevice, useURLParams, usePagination, usePaginationIntersection, useGetFiltersSetted) vienen de `@blendverse/design`
 - `Helpers/` — utilidades puras (formatter, device, isLogged, permissions, roles, etc.)
 
 ## Infrastructure (Infraestructura)
@@ -94,18 +94,12 @@ packages/app/src/
 │   │   │   ├── ComboboxBigSearch/   # Combobox para grandes volúmenes
 │   │   │   ├── FiltersSheet/        # Panel lateral de filtros
 │   │   │   ├── EditDelete/          # Botones de acción reutilizables
-│   │   │   ├── Menu/AccountMenu.tsx # Menú de cuenta de usuario
 │   │   │   └── PieChart/            # Gráfico de torta (Recharts)
 │   │   └── ui/                      # Componentes shadcn/ui (Radix UI)
 │   ├── Hooks/
 │   │   ├── useGlobalStore.ts        # Estado global vía TanStack Query
-│   │   ├── useDevice.ts             # Detecta mobile/desktop
 │   │   ├── useHasPermission.ts      # Verificación de permisos
-│   │   ├── usePagination.ts         # Paginación con URL params
-│   │   ├── usePaginationIntersection.ts  # Infinite scroll
 │   │   ├── useAccumulatedData.ts    # Acumulación de datos paginados
-│   │   ├── useGetFiltersSetted.ts   # Filtros activos desde URL
-│   │   ├── useURLParams.ts          # Lectura/escritura de query params
 │   │   ├── usePublicPages.ts        # Detecta si la ruta es pública
 │   │   ├── useIsEditable.ts         # Control de modo edición
 │   │   ├── useChangeTheme.ts        # Cambio de tema visual
@@ -299,19 +293,17 @@ Componentes con lógica compleja que integran moléculas y átomos:
 | Hook                           | Descripción                                                  |
 | ------------------------------ | ------------------------------------------------------------ |
 | `useGlobalStore(key)`          | Lee/escribe en el store de TanStack Query como estado global |
-| `useDevice()`                  | Retorna `{ isMobile, isDesktop }` del store                  |
 | `useHasPermission(permission)` | Verifica si el usuario tiene un permiso específico           |
-| `usePagination()`              | Paginación basada en query params de la URL                  |
-| `usePaginationIntersection()`  | Infinite scroll con Intersection Observer                    |
 | `useAccumulatedData()`         | Acumula páginas de datos para infinite scroll                |
-| `useGetFiltersSetted()`        | Obtiene los filtros activos desde la URL                     |
-| `useURLParams()`               | Lectura y escritura de query parameters                      |
 | `usePublicPages()`             | Detecta si la ruta actual es pública (sin auth)              |
 | `useIsEditable()`              | Estado de edición para formularios inline                    |
 | `useChangeTheme()`             | Aplica el tema visual del tenant                             |
 | `useGetTheme()`                | Retorna el tema activo desde el store                        |
-| `useImageUpload()`             | Maneja la subida de imágenes al servidor                     |
-| `useDebounce(value, delay)`    | Retarda actualizaciones para búsquedas                       |
+
+Del design system (`@blendverse/design`): `useDevice()`, `useURLParams()`, `usePagination()`,
+`usePaginationIntersection()` y `useGetFiltersSetted()`.
+| `useImageUpload()` | Maneja la subida de imágenes al servidor |
+| `useDebounce(value, delay)` | Retarda actualizaciones para búsquedas |
 
 ---
 

@@ -7,9 +7,10 @@ import {
   Container,
   MobileMenu,
   Title,
+  useDevice,
 } from '@blendverse/design';
 import { Button } from '@blendverse/design/ui/button';
-import { useDevice, useGlobalStore } from '@app/Application/Hooks';
+import { useGlobalStore } from '@app/Application/Hooks';
 import img from '@app/Application/Images/icon-192x192.png';
 import { USERS_CHANGE_PASSWORD } from '@app/Domains/Users';
 import { NavBar } from './NavBar/NavBar';

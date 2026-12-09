@@ -8,7 +8,8 @@ const { useQueryMock, useURLParamsMock } = vi.hoisted(() => ({
   useURLParamsMock: vi.fn(),
 }));
 
-vi.mock('@app/Application/Hooks/useURLParams', () => ({
+vi.mock('@blendverse/design', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@blendverse/design')>()),
   useURLParams: useURLParamsMock,
 }));
 
