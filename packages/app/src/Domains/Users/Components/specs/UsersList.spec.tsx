@@ -11,7 +11,7 @@ vi.mock('../../Hooks', () => ({
   useGetUsers: useGetUsersMock,
 }));
 
-vi.mock('@blendverse/design', async (importOriginal) => {
+vi.mock('@blendverse/web', async (importOriginal) => {
   const DataTable = ({ data }: { data: unknown[] }) => (
     <table data-testid="data-table">
       <tbody>
@@ -25,7 +25,7 @@ vi.mock('@blendverse/design', async (importOriginal) => {
   Skeleton.displayName = 'DataTable.Skeleton';
   DataTable.Skeleton = Skeleton;
   return {
-    ...(await importOriginal<typeof import('@blendverse/design')>()),
+    ...(await importOriginal<typeof import('@blendverse/web')>()),
     DataCollection: ({
       data,
       isLoading,

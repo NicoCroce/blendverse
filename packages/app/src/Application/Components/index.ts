@@ -1,6 +1,6 @@
-// Componentes compartidos: viven en el Design System (paquete @macrosistemassa/design,
-// instalado con el alias @blendverse/design).
-export * from '@blendverse/design';
+// Componentes compartidos: viven en el Design System (paquete @macrosistemassa/blendverse-web,
+// instalado con el alias @blendverse/web).
+export * from '@blendverse/web';
 // Carcasa propia de esta app.
 export * from './Layout';
 export * from './Molecules';

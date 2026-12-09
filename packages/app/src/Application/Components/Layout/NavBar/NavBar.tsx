@@ -1,4 +1,4 @@
-import { UserCard } from '@blendverse/design';
+import { UserCard } from '@blendverse/web';
 import { MenuAccess } from '@app/Domains/MenuAccess';
 import { TUserLogged } from '@app/Domains/Users';
 import { useGlobalStore } from '@app/Application/Hooks';

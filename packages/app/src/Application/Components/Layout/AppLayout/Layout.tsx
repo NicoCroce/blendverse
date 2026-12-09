@@ -1,4 +1,4 @@
-import { AppShell } from '@blendverse/design';
+import { AppShell } from '@blendverse/web';
 import { App } from '@app/Infrastructure/App';
 import { usePublicPages } from '@app/Application/Hooks';
 import { NavBar } from '../NavBar/NavBar';

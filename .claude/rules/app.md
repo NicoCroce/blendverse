@@ -5,7 +5,7 @@ paths:
 
 # App — Arquitectura por dominios funcionales
 
-Stack: React 19, Vite, tRPC + TanStack Query, React Router, Tailwind v4, React Hook Form + Zod, Vitest. Componentes visuales: `@blendverse/design` (paquete `@macrosistemassa/design`), re-exportado desde `@app/Application`.
+Stack: React 19, Vite, tRPC + TanStack Query, React Router, Tailwind v4, React Hook Form + Zod, Vitest. Componentes visuales: `@blendverse/web` (paquete `@macrosistemassa/blendverse-web`), re-exportado desde `@app/Application`.
 
 Flujo: `Page → Components → Hooks → [Domain].service.ts (tRPC) → server`.
 
@@ -58,7 +58,7 @@ Si se crea a mano por una razón justificada, actualizar:
 | `Hooks/`                      | Llamadas al service, toasts de mutations, invalidación de cache, estado y lógica de la pantalla | JSX                                                      |
 | `Components/`                 | Presentación: recibe datos por props o usa hooks del dominio                                    | Llamadas directas a tRPC o al service, lógica de negocio |
 | `Pages/`                      | `<Page title>` + composición de componentes                                                     | Bloques grandes de JSX, lógica, llamadas a servicios     |
-| `src/Application/Components/` | Componentes compartidos entre dominios y que no existen en `@blendverse/design`                 | Componentes de un solo dominio, páginas                  |
+| `src/Application/Components/` | Componentes compartidos entre dominios y que no existen en `@blendverse/web`                    | Componentes de un solo dominio, páginas                  |
 
 ## Reglas
 
@@ -90,7 +90,7 @@ Si se crea a mano por una razón justificada, actualizar:
 
 **Componentes**
 
-- Antes de crear un componente, buscarlo en `@app/Application` (que incluye `@blendverse/design`). Importar siempre desde el barrel, nunca desde `ui/` si existe un wrapper.
+- Antes de crear un componente, buscarlo en `@app/Application` (que incluye `@blendverse/web`). Importar siempre desde el barrel, nunca desde `ui/` si existe un wrapper.
 - Layout con `<Container>` y sus props, no `<div className="flex ...">`.
 - Sin magic strings: rutas en `[Domain].routes.ts`, textos y valores fijos en constantes.
 - Nombres de variables y funciones en camelCase, componentes en PascalCase. Preferir `??` a un ternario equivalente.

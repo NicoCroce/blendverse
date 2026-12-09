@@ -1,4 +1,4 @@
-import { UIProvider } from '@blendverse/design';
+import { UIProvider } from '@blendverse/web';
 import { useGlobalStore } from '../Hooks/useGlobalStore';
 import { useHasPermission } from '../Hooks/useHasPermission';
 import { useIsEditable } from '../Hooks/useIsEditable';

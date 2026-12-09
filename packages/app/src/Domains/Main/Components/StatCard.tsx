@@ -5,8 +5,8 @@ import {
   CardHeader,
   CardTitle,
   CardContent,
-} from '@blendverse/design/ui/card';
-import { Skeleton } from '@blendverse/design/ui/skeleton';
+} from '@blendverse/web/ui/card';
+import { Skeleton } from '@blendverse/web/ui/skeleton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 

@@ -11,8 +11,8 @@ const { useQueryMock, useURLParamsMock, getCacheDataMock, refetchMock } =
     refetchMock: vi.fn(),
   }));
 
-vi.mock('@blendverse/design', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@blendverse/design')>()),
+vi.mock('@blendverse/web', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@blendverse/web')>()),
   useURLParams: useURLParamsMock,
 }));
 

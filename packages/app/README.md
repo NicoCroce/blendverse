@@ -44,7 +44,7 @@ Contiene todo lo que **no pertenece a un dominio concreto**: componentes reutili
 - `Components/Molecules/` — componentes compuestos reutilizables (FormFields, Selects, DatePicker, Modal, etc.)
 - `Components/Organisms/` — componentes complejos con lógica propia (DataCollection, Combobox, FiltersSheet, PieChart)
 - `Components/ui/` — componentes atómicos de shadcn/ui (Radix UI)
-- `Hooks/` — hooks transversales que dependen de la app (useGlobalStore, useHasPermission, usePublicPages, etc.). Los genéricos (useDevice, useURLParams, usePagination, usePaginationIntersection, useGetFiltersSetted) vienen de `@blendverse/design`
+- `Hooks/` — hooks transversales que dependen de la app (useGlobalStore, useHasPermission, usePublicPages, etc.). Los genéricos (useDevice, useURLParams, usePagination, usePaginationIntersection, useGetFiltersSetted) vienen de `@blendverse/web`
 - `Helpers/` — utilidades puras (formatter, device, isLogged, permissions, roles, etc.)
 
 ## Infrastructure (Infraestructura)
@@ -300,7 +300,7 @@ Componentes con lógica compleja que integran moléculas y átomos:
 | `useChangeTheme()`             | Aplica el tema visual del tenant                             |
 | `useGetTheme()`                | Retorna el tema activo desde el store                        |
 
-Del design system (`@blendverse/design`): `useDevice()`, `useURLParams()`, `usePagination()`,
+Del design system (`@blendverse/web`): `useDevice()`, `useURLParams()`, `usePagination()`,
 `usePaginationIntersection()` y `useGetFiltersSetted()`.
 | `useImageUpload()` | Maneja la subida de imágenes al servidor |
 | `useDebounce(value, delay)` | Retarda actualizaciones para búsquedas |

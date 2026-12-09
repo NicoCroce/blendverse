@@ -1,4 +1,4 @@
-import { useURLParams } from '@blendverse/design';
+import { useURLParams } from '@blendverse/web';
 import { TUserSearch } from '../User.entity';
 import { UsersService } from '../Users.service';
 

@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import type { UploadedImage } from '@blendverse/design';
+import type { UploadedImage } from '@blendverse/web';
 import { ImageService } from '@app/Application/Services/ImageService';
 import { useImageUpload } from './useImageUpload';
 

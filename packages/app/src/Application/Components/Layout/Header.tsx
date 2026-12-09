@@ -8,8 +8,8 @@ import {
   MobileMenu,
   Title,
   useDevice,
-} from '@blendverse/design';
-import { Button } from '@blendverse/design/ui/button';
+} from '@blendverse/web';
+import { Button } from '@blendverse/web/ui/button';
 import { useGlobalStore } from '@app/Application/Hooks';
 import img from '@app/Application/Images/icon-192x192.png';
 import { USERS_CHANGE_PASSWORD } from '@app/Domains/Users';

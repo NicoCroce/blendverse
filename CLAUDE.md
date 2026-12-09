@@ -3,7 +3,7 @@
 Monorepo TypeScript con pnpm workspaces. Monolito modular con DDD y arquitectura hexagonal, multi-tenant (una base, muchas empresas).
 
 - `packages/server`: Express 5, tRPC v11, Sequelize v6 (MySQL), Awilix. Dominios en `src/domains/[Domain]/`.
-- `packages/app`: React 19, Vite, TanStack Query, React Router, Tailwind v4, `@blendverse/design`. Dominios en `src/Domains/[Domain]/`.
+- `packages/app`: React 19, Vite, TanStack Query, React Router, Tailwind v4, `@blendverse/web`. Dominios en `src/Domains/[Domain]/`.
 
 Las reglas de cada paquete están en `.claude/rules/server.md` y `.claude/rules/app.md` y se cargan solas al tocar archivos de ese paquete. Son obligatorias.
 
@@ -17,7 +17,7 @@ La rama `macrosistemas` de este repo es la base de todos los productos (gestDoc,
 
 ## Comandos
 
-Requiere Node 22 (`.nvmrc`) y pnpm. La instalación necesita un token de GitHub Packages en `~/.npmrc` para `@macrosistemassa/design`.
+Requiere Node 22 (`.nvmrc`) y pnpm. La instalación necesita un token de GitHub Packages en `~/.npmrc` para `@macrosistemassa/blendverse-web`.
 
 | Comando                                                | Uso                                                                       |
 | ------------------------------------------------------ | ------------------------------------------------------------------------- |
