@@ -1,45 +1,56 @@
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faLock } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useNavigate } from 'react-router-dom';
-import { MobileMenu } from './MobileMenu/MobileMenu';
+import {
+  AccountMenu,
+  AppHeader,
+  Container,
+  MobileMenu,
+  Title,
+} from '@blendverse/design';
 import { Button } from '@blendverse/design/ui/button';
-import { AccountMenu } from '../Organisms/Menu/AccountMenu';
 import { useDevice, useGlobalStore } from '@app/Application/Hooks';
-import { Container, Title } from '@blendverse/design';
 import img from '@app/Application/Images/icon-192x192.png';
+import { USERS_CHANGE_PASSWORD } from '@app/Domains/Users';
+import { NavBar } from './NavBar/NavBar';
+
+const ACCOUNT_MENU_ITEMS = [
+  { label: 'Cambiar contraseña', to: USERS_CHANGE_PASSWORD, icon: faLock },
+];
 
 export const Header = () => {
   const navigate = useNavigate();
   const { isDesktop, isMobile } = useDevice();
   const { data: backButtonIsVisible } =
     useGlobalStore<boolean>('backButtonEnabled');
-  const handleBack = () => navigate(-1);
 
   return (
-    <header className="header grid grid-cols-3 content-center justify-between items-center px-4">
-      <span>
-        {backButtonIsVisible && (
-          <Button onClick={handleBack} variant="outline">
+    <AppHeader
+      start={
+        backButtonIsVisible && (
+          <Button onClick={() => navigate(-1)} variant="outline">
             <FontAwesomeIcon icon={faArrowLeft} size="1x" />
           </Button>
-        )}
-      </span>
-      <Container
-        row
-        align="center"
-        justify="center"
-        space="small"
-        className="relative z-10"
-      >
-        <img src={img} width={36} className="p-1 grayscale-[50%]" />
-        <Container space="none">
+        )
+      }
+      center={
+        <Container row align="center" justify="center" space="small">
+          <img src={img} width={36} className="p-1 grayscale-[50%]" />
           <Title variant="h3" className="text-primary">
             MacroGest
           </Title>
         </Container>
-      </Container>
-      {isDesktop && <AccountMenu />}
-      <>{isMobile && <MobileMenu />}</>
-    </header>
+      }
+      end={
+        <>
+          {isDesktop && <AccountMenu items={ACCOUNT_MENU_ITEMS} />}
+          {isMobile && (
+            <MobileMenu>
+              <NavBar />
+            </MobileMenu>
+          )}
+        </>
+      }
+    />
   );
 };

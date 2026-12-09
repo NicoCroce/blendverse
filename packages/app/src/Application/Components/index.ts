@@ -4,4 +4,3 @@ export * from '@blendverse/design';
 // Carcasa propia de esta app.
 export * from './Layout';
 export * from './Molecules';
-export * from './Organisms';

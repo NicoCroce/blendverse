@@ -7,6 +7,7 @@ export * from './useGetTheme';
 export * from './useGlobalStore';
 export * from './useHasPermission';
 export * from './useImageUpload';
+export * from './useImageUploadHandler';
 export * from './useIsEditable';
 export * from './usePagination';
 export * from './usePaginationIntersection';
