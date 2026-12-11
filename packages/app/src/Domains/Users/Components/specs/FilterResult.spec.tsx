@@ -20,7 +20,7 @@ vi.mock('@app/Application', () => ({
   }) => <div className={className}>{children}</div>,
 }));
 
-vi.mock('@blendverse/design/ui/badge', () => ({
+vi.mock('@blendverse/web/ui/badge', () => ({
   Badge: ({
     children,
     onClick,

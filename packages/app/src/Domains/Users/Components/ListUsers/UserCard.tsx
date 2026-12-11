@@ -1,6 +1,6 @@
 import { To } from 'react-router-dom';
-import { Card } from '@blendverse/design/ui/card';
-import { EditDelete, Text, Container } from '@blendverse/design';
+import { Card } from '@blendverse/web/ui/card';
+import { EditDelete, Text, Container } from '@blendverse/web';
 import { USERS_UPDATE_ROUTE } from '../../Users.routes';
 import { useDeleteUser } from '../../Hooks';
 import { TUser } from '../../User.entity';

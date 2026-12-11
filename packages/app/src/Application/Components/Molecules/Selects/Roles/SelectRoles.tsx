@@ -1,5 +1,5 @@
 import { FieldValues, Path, UseFormReturn } from 'react-hook-form';
-import { SelectBase } from '@blendverse/design';
+import { SelectBase } from '@blendverse/web';
 import { useGetRoles } from '@app/Domains/Auth';
 import { useMemo } from 'react';
 

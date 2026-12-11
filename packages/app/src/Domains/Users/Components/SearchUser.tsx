@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Input } from '@app/Application/Components';
 import { Search } from 'lucide-react';
 import { USERS_ROUTE } from '../Users.routes';
-import { useURLParams } from '@app/Application/Hooks/useURLParams';
+import { useURLParams } from '@blendverse/web';
 import { TUserSearch } from '../User.entity';
 import { FilterResult } from './FilterResult';
 

@@ -6,8 +6,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@blendverse/design/ui/form';
-import { Input } from '@blendverse/design';
+} from '@blendverse/web/ui/form';
+import { Input } from '@blendverse/web';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
