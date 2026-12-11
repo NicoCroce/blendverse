@@ -25,6 +25,7 @@ Requiere Node 22 (`.nvmrc`) y pnpm. La instalación necesita un token de GitHub 
 | `pnpm --filter server test` / `pnpm --filter app test` | Tests (Vitest)                                                            |
 | `pnpm --filter server exec tsc -b`                     | Typecheck del server (correrlo antes del typecheck del app)               |
 | `pnpm --filter app tsc`                                | Typecheck del app                                                         |
+| `pnpm test:e2e`                                        | Tests end to end (Playwright, solo cuando el flujo tiene uno)             |
 | `pnpm lint`                                            | ESLint de server y app                                                    |
 | `pnpm build`                                           | Build completo                                                            |
 | `pnpm arch`                                            | Audita carpetas y nombres de todos los dominios                           |
@@ -47,7 +48,27 @@ Para cualquier funcionalidad o cambio que no sea trivial, usar `/blendverse <qu�
 4. Implementación por olas con los workers `blendverse-sonnet` y `blendverse-haiku` (`.claude/agents/`), con hasta 3 ciclos de corrección por tarea.
 5. QA (typecheck, lint, `pnpm arch`, tests) y revisión con `blendverse-reviewer`.
 
-Skills de conocimiento, que se cargan cuando el tema aparece: `blendverse-cross-domain`, `blendverse-sequelize`, `blendverse-email`, `blendverse-tests`.
+Skills de conocimiento, que se cargan cuando el tema aparece:
+
+| Skill                     | Tema                                                   |
+| ------------------------- | ------------------------------------------------------ |
+| `blendverse-cross-domain` | Usar datos o reglas de otro dominio sin acoplarse      |
+| `blendverse-sequelize`    | Asociaciones, `include` y filtro multi-tenant          |
+| `blendverse-email`        | Mails y tareas programadas                             |
+| `blendverse-features`     | Funcionalidades por empresa con excepción por empleado |
+| `blendverse-sql`          | Scripts de base de datos en `scripts/sql/`             |
+| `blendverse-tests`        | Qué testear y cómo con Vitest                          |
+| `blendverse-e2e`          | Tests end to end con Playwright                        |
+
+## Autoaprendizaje
+
+Los aprendizajes se guardan en `.claude/Knowledge/`, un archivo por aprendizaje con la fecha en el nombre. El formato y los criterios están en `.claude/Knowledge/README.md`.
+
+- **Antes de empezar** una tarea o de investigar un error, buscar en la carpeta (`ls -r .claude/Knowledge`, `grep -ril "<tema>" .claude/Knowledge`) y leer lo que aplique.
+- **Apenas se resuelve o se descubre algo no obvio** (la causa de un error, un comportamiento inesperado de una herramienta, una decisión con su porqué, una corrección del usuario), registrarlo en un archivo nuevo `AAAA-MM-DD-tema.md` con la fecha del día (`date +%F`). No esperar al final de la sesión ni a que el usuario lo pida.
+- No registrar resúmenes de tareas, hipótesis sin comprobar, lo que ya está en las reglas, ni credenciales o datos de clientes.
+- Si una entrada quedó vieja o era incorrecta, corregirla o borrarla. Si un aprendizaje pasa a ser una norma, moverlo a las reglas o a una skill.
+- Al terminar, mencionar en la respuesta qué aprendizajes se registraron.
 
 ## Reglas que no se negocian
 

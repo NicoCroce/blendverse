@@ -38,14 +38,19 @@ Si hay preguntas abiertas, hacelas todas juntas con `AskUserQuestion` y esperá.
 
 ## 2. Análisis técnico
 
+Antes de explorar, buscá en `.claude/Knowledge/` aprendizajes sobre los dominios y herramientas que toca el pedido (`grep -ril "<tema>" .claude/Knowledge`). Lo que aplique va en el brief de los workers, en DECISIONES YA TOMADAS.
+
 Explorá lo justo. Si hay un grafo de código (FlowBrain) o el pedido toca muchos archivos, usá esas herramientas o un agente `Explore` en vez de leer todo.
 
 Determiná:
 
 - **Dominios afectados.** Dominio nuevo: se crea con `pnpm gen domain` (mirá `pnpm gen` para los flags y tipos de campo). Nunca a mano.
 - **Relaciones entre dominios.** Server: casos de uso del dominio dueño inyectados (skill `blendverse-cross-domain`). Asociaciones Sequelize: skill `blendverse-sequelize`. App: hooks exportados por el dominio dueño.
-- **Base de datos.** Tablas o columnas nuevas: el SQL va en el reporte para que lo corra el equipo. Nunca se ejecuta contra una base real.
+- **Base de datos.** Tablas o columnas nuevas: el SQL va en un script en `scripts/sql/` (skill `blendverse-sql`) y en el reporte, para que lo corra el equipo. Nunca se ejecuta contra una base real.
 - **Mails o tareas programadas.** Skill `blendverse-email`.
+- **Funcionalidades por empresa.** Si algo se habilita solo para ciertas empresas o empleados: skill `blendverse-features`.
+- **Imágenes y componentes.** Lo que ya exporta `@blendverse/web` no se recrea; las imágenes van con `ImageUploader` y `useImageUploadHandler` (reglas del app).
+- **Tests e2e.** Si el cambio toca un flujo que tiene test en `e2e/`, o el flujo nuevo es crítico: skill `blendverse-e2e`.
 - **Referencia a imitar.** Para cada tipo de archivo, un archivo real del repo que muestre el patrón.
 
 ### 2.1 Diagramas
@@ -110,7 +115,7 @@ TAREA: <resultado esperado en una oración>
 CONTEXTO: <por qué existe y cómo encaja; 2-4 líneas>
 REPO: <ruta absoluta> | paquete: server | app
 REGLAS: .claude/rules/<server|app>.md (obligatorias)
-SKILLS: <blendverse-cross-domain | blendverse-sequelize | blendverse-email | blendverse-tests | ninguna>
+SKILLS: <blendverse-cross-domain | blendverse-sequelize | blendverse-email | blendverse-features | blendverse-sql | blendverse-tests | blendverse-e2e | ninguna>
 LEER PRIMERO: <rutas imprescindibles>
 REFERENCIA A IMITAR: <archivo:líneas>
 MODIFICAR/CREAR: <filas del plan de estructura, con su límite de líneas>
@@ -144,6 +149,7 @@ Corré en este orden y con Node 22 (`.nvmrc`):
 2. `pnpm lint` (incluye los tamaños máximos).
 3. `pnpm arch`.
 4. Tests acotados a lo tocado: `pnpm --filter server exec vitest related --run <archivos>` y lo mismo para `app`. Si cambió algo compartido (`src/Infrastructure`, `src/Application`, `register.ts`), la suite completa del paquete.
+5. Si el cambio toca un flujo con test en `e2e/` o el plan incluye uno nuevo: `pnpm exec playwright test <archivo>`.
 
 Si algo falla, vuelve al loop de la fase 5 con el worker dueño de esos archivos. Si un test ya fallaba antes del cambio (comprobalo con `git stash` solo si hace falta), no es tuyo: reportalo aparte.
 
@@ -159,5 +165,8 @@ Breve y en español:
 - Resultado de cada check de QA y de la revisión.
 - SQL a ejecutar, permisos a dar de alta y variables de entorno nuevas, si hay.
 - Pendientes o riesgos.
+- Aprendizajes registrados en `.claude/Knowledge/`.
+
+Antes del reporte, registrá los aprendizajes del trabajo según `.claude/Knowledge/README.md`: los que encontraste vos y los que reportaron los workers en `APRENDIZAJES`, si los comprobaste. Los que surgieron durante el loop de corrección (causa de un BLOQUEADO, un brief que chocó con el código) se registran en el momento.
 
 No hagas commit ni push salvo que el usuario lo pida. Si lo pide: Conventional Commits, sin atribución de IA y nunca `--no-verify`.

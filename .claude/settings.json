@@ -1,5 +1,26 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm arch)",
+      "Bash(node scripts/arch/audit.mjs *)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm gen)",
+      "Bash(pnpm --filter server exec tsc -b)",
+      "Bash(pnpm --filter app tsc)",
+      "Bash(pnpm --filter server test)",
+      "Bash(pnpm --filter app test)",
+      "Bash(pnpm --filter server exec vitest *)",
+      "Bash(pnpm --filter app exec vitest *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(pnpm update-framework *)",
+      "Bash(pnpm run update-framework *)"
+    ]
+  },
   "hooks": {
     "PostToolUse": [
       {
