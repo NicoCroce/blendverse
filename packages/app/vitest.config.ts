@@ -11,6 +11,7 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: '@app', replacement: resolve(__dirname, 'src') },
+      { find: '@test', replacement: resolve(__dirname, 'test') },
       { find: '@server', replacement: resolve(__dirname, '../server/src') },
       { find: '@', replacement: resolve(__dirname, './src') },
     ],
@@ -18,7 +19,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
+    setupFiles: ['./test/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     server: {
       deps: {

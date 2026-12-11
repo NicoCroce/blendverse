@@ -1,4 +1,4 @@
-import { App } from '@app/App';
+import { App } from '@app/Infrastructure/App';
 import { NavBar } from '../NavBar/NavBar';
 import { Header } from '../Header';
 

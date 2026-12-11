@@ -21,11 +21,12 @@
     "paths": {
       "@server/*": ["./../server/src/*"],
       "@app/*": ["./src/*"],
+      "@test/*": ["./test/*"],
       "@/*": ["./src/*"]
     },
     "types": ["vite/client", "vite-plugin-pwa/client"]
   },
-  "include": ["src/**/*", "./vite-env.d.ts"],
+  "include": ["src/**/*", "test/**/*", "./vite-env.d.ts"],
   "references": [
     { "path": "./tsconfig.node.json" },
     { "path": "../server/tsconfig.json" } // Ruta específica al archivo tsconfig del servidor

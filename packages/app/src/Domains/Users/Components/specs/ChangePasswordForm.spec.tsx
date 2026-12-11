@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ChangePasswordForm } from '../ChangePassword/ChangePasswordForm';
-import { renderWithProviders } from '@app/test/renderWithProviders';
+import { renderWithProviders } from '@test/renderWithProviders';
 
 const { mutateMock } = vi.hoisted(() => ({
   mutateMock: vi.fn(),

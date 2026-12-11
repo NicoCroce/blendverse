@@ -1,11 +1,11 @@
 import { Routes } from 'react-router-dom';
 import { Toaster } from '@blendverse/design/ui/sonner';
 
-import { AllRoutes } from './Infrastructure';
+import { AllRoutes } from './Routes';
 
-import { ChangePasswordModal } from './Domains/Users/Components/ChangePassword/ChangePasswordModal';
-import { useChangeTheme } from './Application/Hooks/useChangeTheme';
-import { usePublicPages } from './Application/Hooks/usePublicPages';
+import { ChangePasswordModal } from '@app/Domains/Users/Components/ChangePassword/ChangePasswordModal';
+import { useChangeTheme } from '@app/Application/Hooks/useChangeTheme';
+import { usePublicPages } from '@app/Application/Hooks/usePublicPages';
 
 export const App = () => {
   const isPublicPage = usePublicPages();
