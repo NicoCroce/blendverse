@@ -252,7 +252,7 @@ const card = (c) => {
       : f.type === 'date'
         ? `(${c.entity}.${f.name} ? new Date(${c.entity}.${f.name}).toLocaleDateString() : '')`
         : `${c.entity}.${f.name}`;
-  return `import { Card } from '@blendverse/design/ui/card';
+  return `import { Card } from '@blendverse/web/ui/card';
 import { Container, Text } from '@app/Application';
 import { T${c.Entity} } from '../${c.Entity}.entity';
 import { ${c.Entity}Actions } from './${c.Entity}Actions';
@@ -385,8 +385,8 @@ const form = (c) => {
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ${formImports.join(', ')} } from '@blendverse/design/ui/form';
-${hasCheckbox(c) ? "import { Checkbox } from '@blendverse/design/ui/checkbox';\n" : ''}import { ${designImports.join(', ')} } from '@app/Application';
+import { ${formImports.join(', ')} } from '@blendverse/web/ui/form';
+${hasCheckbox(c) ? "import { Checkbox } from '@blendverse/web/ui/checkbox';\n" : ''}import { ${designImports.join(', ')} } from '@app/Application';
 import { useAdd${c.Entity}, useUpdate${c.Entity} } from '../Hooks';
 import { T${c.Entity} } from '../${c.Entity}.entity';
 import { ${c.DOMAIN}_ROUTE } from '../${c.Domain}.routes';
@@ -503,7 +503,7 @@ export const ${c.Entity}NewPage = () => (
 
 const updatePage = (c) => `import { useParams } from 'react-router-dom';
 import { EmptyScreenError, Page } from '@app/Application';
-import { Skeleton } from '@blendverse/design/ui/skeleton';
+import { Skeleton } from '@blendverse/web/ui/skeleton';
 import { ${c.Entity}Form } from '../Components';
 import { useGet${c.Entity} } from '../Hooks';
 

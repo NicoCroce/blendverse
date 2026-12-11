@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { UserItem } from '../UserItem';
 
-vi.mock('@blendverse/design/ui/card', () => ({
+vi.mock('@blendverse/web/ui/card', () => ({
   Card: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="card">{children}</div>
   ),
@@ -24,7 +24,7 @@ vi.mock('@blendverse/design/ui/card', () => ({
   ),
 }));
 
-vi.mock('@blendverse/design/ui/badge', () => ({
+vi.mock('@blendverse/web/ui/badge', () => ({
   Badge: ({ children }: { children: React.ReactNode }) => (
     <span data-testid="badge">{children}</span>
   ),

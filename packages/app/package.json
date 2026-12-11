@@ -14,7 +14,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@blendverse/design": "npm:@macrosistemassa/design@^0.2.0",
+    "@blendverse/web": "npm:@macrosistemassa/blendverse-web@^0.3.0",
     "@blendverse/server": "workspace:*",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@fortawesome/fontawesome-svg-core": "^7.2.0",

@@ -1,5 +1,5 @@
 import { Container } from '@app/Application';
-import { Badge } from '@blendverse/design/ui/badge';
+import { Badge } from '@blendverse/web/ui/badge';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
 import { useGetUsers } from '../Hooks';

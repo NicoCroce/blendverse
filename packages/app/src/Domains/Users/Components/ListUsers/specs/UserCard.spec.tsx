@@ -19,7 +19,7 @@ vi.mock('../../../Hooks', () => ({
   useDeleteUser: () => ({ mutate: useMutationMock }),
 }));
 
-vi.mock('@blendverse/design/ui/card', () => ({
+vi.mock('@blendverse/web/ui/card', () => ({
   Card: ({
     children,
     className,
@@ -33,8 +33,8 @@ vi.mock('@blendverse/design/ui/card', () => ({
   ),
 }));
 
-vi.mock('@blendverse/design', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@blendverse/design')>()),
+vi.mock('@blendverse/web', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@blendverse/web')>()),
   EditDelete: ({
     editPath,
     onDelete,

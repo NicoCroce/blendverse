@@ -1,2 +1,2 @@
 /** Used by tailwind */
-export { cn } from '@blendverse/design';
+export { cn } from '@blendverse/web';
