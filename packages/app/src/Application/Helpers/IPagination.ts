@@ -4,4 +4,4 @@ export {
   type IPaginationResponse,
   type TPagination,
   type TupdateParamsPagination,
-} from '@blendverse/design';
+} from '@blendverse/web';

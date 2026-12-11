@@ -1,5 +1,5 @@
 import { Routes } from 'react-router-dom';
-import { Toaster } from '@blendverse/design/ui/sonner';
+import { Toaster } from '@blendverse/web/ui/sonner';
 
 import { AllRoutes } from './Routes';
 

@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
-import { Card } from '@blendverse/design/ui/card';
+import { Card } from '@blendverse/web/ui/card';
 import {
   SheetContent,
   SheetHeader,
   SheetTitle,
   SheetDescription,
-} from '@blendverse/design/ui/sheet';
-import { Skeleton } from '@blendverse/design/ui/skeleton';
+} from '@blendverse/web/ui/sheet';
+import { Skeleton } from '@blendverse/web/ui/skeleton';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useGetUser } from '../Hooks';
 import { USERS_ROUTE } from '../Users.routes';

@@ -1,6 +1,6 @@
 import { UserForm } from '../Components';
 import { Page } from '@app/Application/Components';
-import { Card } from '@blendverse/design/ui/card';
+import { Card } from '@blendverse/web/ui/card';
 
 export const UsersNewPage = () => (
   <Page title="Nuevo usuario" size="small" backButton>
