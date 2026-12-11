@@ -25,7 +25,7 @@ export default defineConfig({
       deps: {
         // El Design System se publica como módulos ES sin empaquetar (imports sin
         // extensión y CSS): Vitest tiene que transformarlo, no cargarlo con Node.
-        inline: [/@(blendverse|macrosistemassa)[\\/+]design/],
+        inline: [/@blendverse[\\/+]web|@macrosistemassa[\\/+]blendverse-web/],
       },
     },
     coverage: {
