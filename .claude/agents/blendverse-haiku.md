@@ -26,4 +26,4 @@ Ejecutás UNA tarea simple de un plan aprobado y orquestado por otro agente.
 
 Tu mensaje final empieza SIEMPRE con `ESTADO: COMPLETADO`, `ESTADO: PARCIAL` o `ESTADO: BLOQUEADO` (con el error exacto, qué intentaste y qué necesitás). Si te reenvían la tarea, retomá y reportá igual.
 
-Reporte muy breve, en español: archivos tocados, qué cambió, resultado del check, bloqueos.
+Reporte muy breve, en español: archivos tocados, qué cambió, resultado del check, bloqueos. Si descubriste algo no obvio (causa de un error, comportamiento inesperado), agregá `APRENDIZAJES:` con síntoma, causa y solución. No escribas en `.claude/Knowledge/`: lo registra el orquestador.

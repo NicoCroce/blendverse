@@ -95,6 +95,34 @@ Si se crea a mano por una razón justificada, actualizar:
 - Sin magic strings: rutas en `[Domain].routes.ts`, textos y valores fijos en constantes.
 - Nombres de variables y funciones en camelCase, componentes en PascalCase. Preferir `??` a un ternario equivalente.
 
+## Paquete `@blendverse/web` o app
+
+| Qué es                                                                                                 | Dónde va                                                |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| Componente, hook o helper genérico: sin tRPC, sin stores, sin permisos, sin rutas ni reglas de negocio | `@blendverse/web` (otro repo; se propone ahí con un PR) |
+| Usa algo de la app (tRPC, store global, permisos, rutas, `ImageService`) y sirve a varios dominios     | `src/Application/` (viaja a los productos por merge)    |
+| Lo usa un solo dominio                                                                                 | `Components/` o `Hooks/` del dominio                    |
+
+- Lo que exporta el paquete está en `packages/app/node_modules/@blendverse/web/dist/index.d.ts` y sus carpetas (`Molecules`, `Organisms`, `Layout`, `hooks`, `ui`). Revisarlo antes de crear algo nuevo.
+- No duplicar ni envolver sin motivo algo que el paquete ya exporta. Un archivo local que solo reexporta del paquete se borra.
+- Si falta una pieza genérica, no crear una copia local "provisoria": avisar al usuario para que decida si va al paquete o queda en `src/Application/`. Publicar una versión del paquete la decide siempre el usuario.
+
+## Imágenes
+
+- Para subir imágenes se usa `ImageUploader` de `@blendverse/web`. Es controlado (`value`, `onChange`) y no sabe adónde sube: el `onUpload` sale de `useImageUploadHandler(carpeta)` de `@app/Application`, que sube al servicio de imágenes y devuelve `{ id, url }` con la miniatura.
+- Las URLs se arman con `ImageService` (`getThumbnailUrl`, `getImageUrl`, `getFullUrl`). Nunca a mano ni con la dirección del servicio en el código: sale de `VITE_IMAGE_SERVICE_URL`.
+- La carpeta de cada tipo de imagen es una constante del dominio.
+- No crear otro componente de carga ni llamar a `fetch` para subir archivos.
+
+## Cache y deploys
+
+El app persiste las queries en IndexedDB y es una PWA. Para que un deploy no deje a nadie con una versión vieja o la pantalla en blanco:
+
+- `persistOptions` (`Application/Helpers/persister.ts`) usa `buster: __APP_VERSION__`, que cambia en cada build y descarta los datos del deploy anterior. No quitarlo. `maxAge` no puede superar el `gcTime` del `queryClient`.
+- La PWA usa `registerType: 'autoUpdate'`: la versión nueva se activa sola. No agregar otro service worker ni un aviso manual de actualización.
+- `recoverApp()` (`Application/Helpers/recovery.ts`) limpia las caches y recarga una sola vez por sesión. Lo llaman `AppErrorBoundary` y el evento `vite:preloadError`. Para recargar por un error, usar `recoverApp`, nunca `window.location.reload()` directo: puede quedar en un bucle.
+- Todo lo nuevo que se guarde en el navegador y pueda quedar incompatible entre versiones (IndexedDB, `localStorage`, Cache API) se limpia también en `clearAppCache`.
+
 ## Nombres
 
 | Artefacto               | Patrón                                                                                                 | Ejemplo                 |

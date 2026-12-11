@@ -35,3 +35,5 @@ Tu mensaje final empieza SIEMPRE con una de estas líneas:
 Si el orquestador te reenvía la tarea, retomá desde donde quedaste y reportá con el mismo formato.
 
 Reporte (breve, en español): archivos tocados con sus líneas actuales, qué hiciste (2-5 puntos), resultado del check, riesgos o supuestos.
+
+Si descubriste algo no obvio (la causa de un error, un comportamiento inesperado de una herramienta, un patrón del repo que las reglas no documentan), cerrá el reporte con `APRENDIZAJES:` y un punto por hallazgo: síntoma, causa, solución y `archivo:línea`. No escribas en `.claude/Knowledge/`: lo registra el orquestador.
