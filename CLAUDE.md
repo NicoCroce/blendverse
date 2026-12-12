@@ -15,6 +15,20 @@ La rama `macrosistemas` de este repo es la base de todos los productos (gestDoc,
 - Nunca copiar código genérico a mano entre repos: rompe la historia común y genera conflictos en cada merge.
 - Nada específico de un producto entra en esta rama.
 
+### Traer la base a un producto
+
+En el repo del producto, con el remoto `blendverse` configurado:
+
+| Comando                           | Qué hace                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm update-framework --dry-run` | Informa qué commits de la base faltan y si el merge daría conflictos. No toca nada         |
+| `pnpm update-framework`           | Crea la rama `chore/update-framework-<fecha>` desde `origin/main` y mergea la base en ella |
+
+- El comando nunca toca `main` ni hace push. Si hay conflictos, deja el merge en curso en la rama de trabajo y lista los archivos.
+- Al resolver: de la base va la estructura y lo global; del producto, el comportamiento. Si las dos ramas tienen la misma pieza con código distinto, queda la del producto.
+- Después del merge: `pnpm install`, typecheck, `pnpm lint`, `pnpm arch` y tests, y recién ahí push y PR contra `main`.
+- **Ese PR se mergea con merge commit, nunca con squash.** Con squash se pierde la historia común con `macrosistemas` y el próximo update repite todos los conflictos.
+
 ## Comandos
 
 Requiere Node 22 (`.nvmrc`) y pnpm. La instalación necesita un token de GitHub Packages en `~/.npmrc` para `@macrosistemassa/blendverse-web`.
