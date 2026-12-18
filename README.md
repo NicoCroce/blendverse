@@ -52,8 +52,8 @@ Toda query al repositorio incluye el filtro `id_propietario = requestContext.val
 
 **Requisitos previos**
 
-- Node.js 22 (pnpm descarga 22.19.0 al instalar)
-- pnpm 12.18.0 (fijado en `packageManager`)
+- Node.js 22 (pnpm descarga 22.24.0 al instalar)
+- pnpm 12.18.0 (fijado en `packageManager`; con Corepack, actualizarlo: `npm i -g corepack@latest`)
 
 **Instalación**
 
@@ -152,7 +152,7 @@ Gestor de paquetes con workspaces que comparte dependencias entre `packages/serv
 
 | Tecnología             | Versión       | Rol                                       |
 | ---------------------- | ------------- | ----------------------------------------- |
-| **Node.js**            | 22.19.0       | Runtime JavaScript del servidor           |
+| **Node.js**            | 22.24.0       | Runtime JavaScript del servidor           |
 | **Express**            | ^4.19.2       | Framework HTTP y middleware               |
 | **TypeScript**         | ^5.5.2        | Tipado estático, compilación a JavaScript |
 | **tRPC**               | 11.0.0-rc.390 | API type-safe sin contratos manuales      |
@@ -241,7 +241,7 @@ Es una biblioteca para gestionar la navegación en aplicaciones React. Proporcio
 
 # Primeros pasos
 
-1. Tener instalado [nodejs](https://nodejs.org/en/learn/getting-started/how-to-install-nodejs) `22.19.0` (o dejar que pnpm lo descargue)
+1. Tener instalado [nodejs](https://nodejs.org/en/learn/getting-started/how-to-install-nodejs) `22.24.0` (o dejar que pnpm lo descargue)
 2. Instalar [PNPM](https://pnpm.io/es/installation)
 3. Instalar las dependencias de `server` y `app`
 

@@ -216,8 +216,8 @@ importers:
         specifier: ^16.4.0
         version: 16.4.0
       node:
-        specifier: runtime:22.19.0
-        version: runtime:22.19.0
+        specifier: runtime:22.24.0
+        version: runtime:22.24.0
       prettier:
         specifier: ^3.8.3
         version: 3.8.3
@@ -4870,7 +4870,7 @@ packages:
   node-releases@2.0.38:
     resolution: {integrity: sha512-3qT/88Y3FbH/Kx4szpQQ4HzUbVrHPKTLVpVocKiLfoYvw9XSGOX2FmD2d6DrXbVYyAQTF2HeF6My8jmzx7/CRw==}
 
-  node@runtime:22.19.0:
+  node@runtime:22.24.0:
     resolution:
       type: variations
       variants:
@@ -4878,9 +4878,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-MNg/fBeQgVQt/gkI1+J6l+wicAkdtnYwKDVuZ1DkdrY=
+            integrity: sha256-HUJo5urI3+d85JQYM2ujb78kB8APaOV4rudvvwYIR9A=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-aix-ppc64.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-aix-ppc64.tar.gz
           targets:
             - cpu: ppc64
               os: aix
@@ -4888,9 +4888,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-xZAG23E8dw1uxjrhbLPtwR9J7gk7XEFdZnu09DbGUm0=
+            integrity: sha256-PFCHDHR1I0DxQTvptQBfGx1x276OGokKlCVWhhSnW1s=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-darwin-arm64.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz
           targets:
             - cpu: arm64
               os: darwin
@@ -4898,9 +4898,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-PP7UeVzZcndVl2PF9W5xGFLSzCQgvaHOowyKqax3zgw=
+            integrity: sha256-wx2OjgMSqlNEcvm7wIdFzADfEewyA4oppSw0pIZHh0E=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-darwin-x64.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-darwin-x64.tar.gz
           targets:
             - cpu: x64
               os: darwin
@@ -4908,9 +4908,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-0ygXuTchm48TGihUYDUYPXnn/ReobjjMuHcpAafNkAk=
+            integrity: sha256-xDFhcUVG5dZXUnJ3R6os7EkkiwNCm8JtQGqMGwl87oU=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-linux-arm64.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-arm64.tar.gz
           targets:
             - cpu: arm64
               os: linux
@@ -4918,9 +4918,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-lpA35toqcQkE0SHcuZhRC8DV1NYdcM5etXgJbPNsYOg=
+            integrity: sha256-M0ahUPIRoyE5l8XHND0CX7UwMjl0qeEskEy/FdV+XS4=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-linux-armv7l.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-armv7l.tar.gz
           targets:
             - cpu: armv7l
               os: linux
@@ -4928,9 +4928,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-sYsFJlxVhuCneXgx7XR+6scwD9LElbi1J2WWgjsHbhI=
+            integrity: sha256-hbjw53WUifGtDIz7RQu203WMTaCXiU4/aviaj+88Drk=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-linux-ppc64le.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-ppc64le.tar.gz
           targets:
             - cpu: ppc64le
               os: linux
@@ -4938,9 +4938,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-1DRmUmit8GcKNmdvXz9GqvXhOq0/yB2shxGehxdFvyI=
+            integrity: sha256-dk61x7tWF0Z0zIowTtq616T8kzqicB76+39CqO8EqIo=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-linux-s390x.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-s390x.tar.gz
           targets:
             - cpu: s390x
               os: linux
@@ -4948,9 +4948,20 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-025WmYIgCFeCwMqWX51Rt3JjNa7S9fxzIcbArSM6qW0=
+            integrity: sha256-Me4poGPFNjJUrA9Aup8R3TjrNmPgsb4KVBViSlC+6oQ=
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-linux-x64.tar.gz
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-x64-musl.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-BBuQuiPmzflTKVqp60N+TroeFh60ktUrY8GGCuQopGM=
+            type: binary
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-x64.tar.gz
           targets:
             - cpu: x64
               os: linux
@@ -4958,10 +4969,10 @@ packages:
             archive: zip
             bin:
               node: node.exe
-            integrity: sha256-5KczYBDVj/NbU9ndWGkJXFYInHCRPPIlCM+Bg1k+VrI=
-            prefix: node-v22.19.0-win-arm64
+            integrity: sha256-BfRYpvFqnwNbHujgB0FokrCB/D486J+PYP66majvrmE=
+            prefix: node-v22.24.0-win-arm64
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-win-arm64.zip
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-win-arm64.zip
           targets:
             - cpu: arm64
               os: win32
@@ -4969,10 +4980,10 @@ packages:
             archive: zip
             bin:
               node: node.exe
-            integrity: sha256-6j+tDmepkdhHfYwBNEtW5pxnbMtzPwZbIkNplLElP4Y=
-            prefix: node-v22.19.0-win-x64
+            integrity: sha256-QmO29xmykc7sZj1EFhAOdFQp85geduuX02JAnmNeM2Y=
+            prefix: node-v22.24.0-win-x64
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-win-x64.zip
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-win-x64.zip
           targets:
             - cpu: x64
               os: win32
@@ -4980,10 +4991,10 @@ packages:
             archive: zip
             bin:
               node: node.exe
-            integrity: sha256-cIuKKXoZ6axDPjKsD8SWdVdXxeAL1aBoORfnPK5f6Oo=
-            prefix: node-v22.19.0-win-x86
+            integrity: sha256-hNV7hejk/rgzE1kZSGNxOXknj10n4cUKLNmoOqz7Uy0=
+            prefix: node-v22.24.0-win-x86
             type: binary
-            url: https://nodejs.org/download/release/v22.19.0/node-v22.19.0-win-x86.zip
+            url: https://nodejs.org/download/release/v22.24.0/node-v22.24.0-win-x86.zip
           targets:
             - cpu: x86
               os: win32
@@ -4991,14 +5002,25 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-l+BFT1QkRmGj8K10PhU32Wrct5BP+Iz5k93TlXurcJI=
+            integrity: sha256-YLuV7w1vavczWEE3cGD/Si8QBFBiD8Bt1hsleN5QaQM=
             type: binary
-            url: https://unofficial-builds.nodejs.org/download/release/v22.19.0/node-v22.19.0-linux-x64-musl.tar.gz
+            url: https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-arm64-musl.tar.gz
+          targets:
+            - cpu: arm64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-Tcj5HszcaAr9/80Xw71OTLyHw3kOLZKXP0274N4GwGk=
+            type: binary
+            url: https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-x64-musl.tar.gz
           targets:
             - cpu: x64
               os: linux
               libc: musl
-    version: 22.19.0
+    version: 22.24.0
     hasBin: true
 
   nodemailer@8.0.7:
@@ -10765,7 +10787,7 @@ snapshots:
 
   node-releases@2.0.38: {}
 
-  node@runtime:22.19.0: {}
+  node@runtime:22.24.0: {}
 
   nodemailer@8.0.7: {}
 
