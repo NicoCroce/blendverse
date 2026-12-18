@@ -1,10 +1,11 @@
 import { AuthPageLayout, LeftContentPage, LoginForm } from '../Components';
-import { useLogout } from '../Hooks/useLogout';
+import { Spinner } from '@app/Application';
+import { useLoginGate } from '../Hooks/useLoginGate';
 
 const bg = '/images/login.png';
 
 export const LoginPage = () => {
-  useLogout();
+  const { isChecking } = useLoginGate();
 
   return (
     <AuthPageLayout
@@ -12,7 +13,7 @@ export const LoginPage = () => {
       left={<LeftContentPage title="MacroGest" subtitle="Macrosistemas" />}
       background={bg}
     >
-      <LoginForm />
+      {isChecking ? <Spinner /> : <LoginForm />}
     </AuthPageLayout>
   );
 };

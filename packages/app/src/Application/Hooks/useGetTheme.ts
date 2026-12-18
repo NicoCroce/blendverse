@@ -1,4 +1,4 @@
-import { isLogged } from '@app/Application/Helpers/isLogged';
+import { isLogged } from '@app/Application/Helpers/session';
 import { ThemesService } from '@app/Domains/Config';
 
 export const useGetTheme = (id: number) => {

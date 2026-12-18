@@ -13,20 +13,23 @@ vi.mock('@app/Application', () => ({
   useDevice: useDeviceMock,
 }));
 
+vi.mock('../Components/LogoutButton', () => ({
+  LogoutButton: () => <button type="button">Salir</button>,
+}));
+
 vi.mock('../../Users', () => ({
   USERS_CHANGE_PASSWORD: '/users/change-password',
 }));
 
 vi.mock('@fortawesome/free-solid-svg-icons', () => ({
-  faArrowRightFromBracket: {},
   faUser: {},
 }));
 
 describe('MenuAuth', () => {
-  it('always renders the Salir menu item', () => {
+  it('always renders the Salir button', () => {
     useDeviceMock.mockReturnValue({ isMobile: false });
     render(<MenuAuth />);
-    expect(screen.getByText('Salir')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Salir' })).toBeInTheDocument();
   });
 
   it('renders Mi Cuenta only on mobile', () => {
