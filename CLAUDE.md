@@ -11,7 +11,8 @@ Las reglas de cada paquete están en `.claude/rules/server.md` y `.claude/rules/
 
 La rama `macrosistemas` de este repo es la base de todos los productos (gestDoc, macrogest-core, macro-e-commerce). Cada producto la trae con merge (`pnpm update-framework`).
 
-- Todo cambio genérico (arquitectura, seguridad, infraestructura, componentes sin reglas de negocio, configuración de IA) se hace primero acá y después se mergea en cada producto.
+- Todo cambio genérico (arquitectura, seguridad, infraestructura, componentes sin reglas de negocio) se hace primero acá y después se mergea en cada producto.
+- La configuración de IA que figura en `.claude/ai-kit.json` (skills, agentes, reglas, hooks y `scripts/ci/`) es la excepción: se edita en `ai-kit/` del contenedor de Macrosistemas, que la reparte a todos los repos.
 - Nunca copiar código genérico a mano entre repos: rompe la historia común y genera conflictos en cada merge.
 - Nada específico de un producto entra en esta rama.
 
@@ -54,7 +55,9 @@ Durante el desarrollo, correr los checks acotados a lo tocado (`pnpm --filter se
 
 ## Flujo de desarrollo
 
-Para cualquier funcionalidad o cambio que no sea trivial, usar `/blendverse <qué desarrollar>` (`.claude/skills/blendverse/`):
+Para llevar una idea hasta producción: `/analyze <idea>` deja la propuesta y `/code <propuesta o pedido>` la implementa, la prueba y propone el PR, el merge y el deploy.
+
+Para desarrollar dentro de este repo cualquier funcionalidad o cambio que no sea trivial, usar `/blendverse <qué desarrollar>` (`.claude/skills/blendverse/`):
 
 1. Evaluación funcional (reglas de negocio, permisos, casos borde, criterios de aceptación).
 2. Análisis técnico: diagramas, contratos y plan de estructura (archivo, capa, responsabilidad, tamaño, generador), con las rutas validadas por el auditor.
