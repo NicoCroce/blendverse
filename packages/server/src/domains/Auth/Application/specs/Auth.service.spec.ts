@@ -21,7 +21,7 @@ vi.mock('@server/domains/Ownersys', () => ({
   GetOwnersys: class GetOwnersys {},
 }));
 
-vi.mock('@server/utils', () => ({
+vi.mock('@server/Infrastructure/utils/JWT', () => ({
   verifyToken: verifyTokenMock,
 }));
 

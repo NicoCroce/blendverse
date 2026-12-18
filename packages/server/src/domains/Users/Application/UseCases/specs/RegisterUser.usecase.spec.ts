@@ -3,13 +3,13 @@ import { RegisterUser } from '../RegisterUser.usecase';
 import { RequestContext } from '@server/Application';
 import { User } from '../../../Domain/User.entity';
 
-vi.mock('@server/utils/pino', () => ({
+vi.mock('@server/Infrastructure/utils/pino', () => ({
   loggerContextInput: () => ({ info: vi.fn() }),
   loggerContext: () => ({ info: vi.fn(), error: vi.fn() }),
   logger: { info: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock('@server/utils/bcrypt', () => ({
+vi.mock('@server/Infrastructure/utils/bcrypt', () => ({
   getCryptedPassword: vi.fn((pw: string) => `hashed:${pw}`),
 }));
 

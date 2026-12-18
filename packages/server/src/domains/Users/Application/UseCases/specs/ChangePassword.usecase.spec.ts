@@ -3,7 +3,7 @@ import { ChangePassword } from '../ChangePassword.usecase';
 import { RequestContext } from '@server/Application';
 import { User } from '../../../Domain/User.entity';
 
-vi.mock('@server/utils/bcrypt', () => ({
+vi.mock('@server/Infrastructure/utils/bcrypt', () => ({
   getCryptedPassword: vi.fn((pw: string) => `hashed:${pw}`),
   comparePassword: vi.fn(),
 }));
