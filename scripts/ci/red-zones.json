@@ -1,0 +1,208 @@
+{
+  "approvers": [
+    {
+      "name": "Nicolás Croce",
+      "id": 6332275
+    }
+  ],
+  "ignore": [
+    "^(?!(.*/)?(ai-kit|\\.claude/(agents|skills|rules|hooks))/)(?!(.*/)?CLAUDE\\.md$).*\\.(md|mdx|txt)$",
+    "(^|/)(specs|e2e|__tests__)/",
+    "\\.(test|spec)\\.\\w+$"
+  ],
+  "zones": [
+    {
+      "id": "autenticacion",
+      "label": "Autenticación y sesión",
+      "words": [
+        "auth",
+        "authentication",
+        "authorization",
+        "login",
+        "logout",
+        "session",
+        "sessions",
+        "password",
+        "passwords",
+        "token",
+        "tokens",
+        "credential",
+        "credentials",
+        "crypto",
+        "jwt",
+        "apikey",
+        "api-key",
+        "api-keys",
+        "seguridad",
+        "autenticacion",
+        "sesion",
+        "sesiones",
+        "ingreso",
+        "clave",
+        "claves",
+        "contrasena",
+        "credenciales",
+        "security"
+      ],
+      "paths": [],
+      "content": [
+        "\\bprocedure\\s*(\\.|$)",
+        "\\b(generateToken|verifyToken)\\b",
+        "\\bjwt\\b",
+        "\\bJWT_",
+        "\\bbcrypt\\b",
+        "auth_token|AUTH_COOKIE",
+        "\\.cookie\\("
+      ]
+    },
+    {
+      "id": "permisos",
+      "label": "Permisos y roles",
+      "words": [
+        "permission",
+        "permissions",
+        "policy",
+        "policies",
+        "role",
+        "roles",
+        "scope",
+        "access",
+        "accesses",
+        "acl",
+        "rbac",
+        "permiso",
+        "permisos",
+        "rol",
+        "acceso",
+        "accesos"
+      ],
+      "paths": [
+        "(TenantAware|RequestContext|TrpcInstance|tenantScopes)",
+        "[Mm]iddlewares",
+        "/Synchronization/"
+      ],
+      "content": [
+        "\\b(Full Admin|Administrador)\\b",
+        "\\b(FULL_)?ADM(IN)?_ACCESS\\b",
+        "\\b(PERMISSION_FEATURES|FEATURES_ADMIN_PERMISSION|getPermissionsByUser)\\b",
+        "\\b(requireOwnerId|TenantAwareRepository)\\b",
+        "\\bunscoped\\b",
+        "paranoid:\\s*false",
+        "\\bid_propietario\\s*[:\\]=]",
+        "\\bvalues\\.ownerId\\b",
+        "\\btenant(Create|Update|Delete)\\b",
+        "\\bsequelize\\.query\\b",
+        "!ownerId\\b"
+      ]
+    },
+    {
+      "id": "pagos",
+      "label": "Precios, descuentos y pedidos",
+      "words": [
+        "billing",
+        "payment",
+        "payments",
+        "pay",
+        "checkout",
+        "invoice",
+        "invoices",
+        "receipt",
+        "receipts",
+        "finance",
+        "finances",
+        "pricing",
+        "price",
+        "refund",
+        "refunds",
+        "pago",
+        "pagos",
+        "cobro",
+        "cobros",
+        "factura",
+        "facturas",
+        "facturacion",
+        "precio",
+        "precios",
+        "recipt",
+        "discount",
+        "discounts",
+        "descuento",
+        "descuentos",
+        "prices",
+        "pricetype",
+        "taxcondition",
+        "taxconditions",
+        "cart"
+      ],
+      "paths": ["Price(list|type)", "Display[Pp]rices", "OrderDeliver"],
+      "content": ["\\b(porc_iva|porc_descuento|precio|descuento)\\b"]
+    },
+    {
+      "id": "datos-personales",
+      "label": "Datos personales",
+      "words": [
+        "identity",
+        "registration",
+        "user-account",
+        "user",
+        "users",
+        "profile",
+        "customer",
+        "customers",
+        "usuario",
+        "usuarios",
+        "cliente",
+        "clientes",
+        "persona",
+        "personas",
+        "registro"
+      ],
+      "paths": [],
+      "content": [
+        "\\b(dni|cuil|cuit|fecha_nac|telefono|direccion)\\b",
+        "dangerouslySetInnerHTML"
+      ]
+    },
+    {
+      "id": "migraciones",
+      "label": "Base de datos: scripts y modelos",
+      "words": [
+        "migration",
+        "migrations",
+        "migrate",
+        "migracion",
+        "migraciones"
+      ],
+      "paths": ["\\.sql$", "\\.model\\.ts$"],
+      "content": [
+        "\\b(ALTER|DROP|CREATE|TRUNCATE)\\s+(TABLE|INDEX|DATABASE|VIEW)\\b"
+      ]
+    },
+    {
+      "id": "infraestructura",
+      "label": "Infraestructura, CI y controles",
+      "words": [],
+      "paths": [
+        "(^|/)(ai-kit|\\.claude)/",
+        "(^|/)(Dockerfile|Makefile)",
+        "(^|/)(docker-)?compose[^/]*\\.ya?ml$",
+        "(^|/)\\.github/",
+        "(^|/)(deploy|infra|scripts|bin)/",
+        "(^|/)ecosystem\\.config\\.",
+        "(^|/)\\.(env|git|npmrc|nvmrc|pnpmfile|husky|audit-baseline)",
+        "(^|/)nginx[^/]*\\.conf$",
+        "(^|/)(package\\.json|pnpm-lock\\.yaml|pnpm-workspace\\.yaml)$",
+        "(^|/)(eslint|vite|vitest|playwright|commitlint)[^/]*\\.config\\.",
+        "(^|/)tsconfig[^/]*\\.json$",
+        "(^|/)CLAUDE\\.md$"
+      ],
+      "content": [
+        "\\bprocess\\.env\\b",
+        "@ts-(nocheck|ignore)\\b",
+        "eslint-disable",
+        "\\bcors\\("
+      ]
+    }
+  ],
+  "ignoreContentIn": ["(^|/)pnpm-lock\\.yaml$", "\\.css$"]
+}
