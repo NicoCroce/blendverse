@@ -1,5 +1,7 @@
 packages:
   - 'packages/app'
   - 'packages/server'
+allowBuilds:
+  esbuild: true
 minimumReleaseAgeExclude:
   - '@macrosistemassa/blendverse-web'
