@@ -1,7 +1,7 @@
 import { toast } from 'sonner';
 import { AuthService } from '../Auth.service';
 import { useNavigate } from 'react-router-dom';
-import { setLogged } from '@app/Application/Helpers/isLogged';
+import { openSession } from '@app/Infrastructure/Services/session';
 import { MAIN_ROUTE } from '@app/Domains/Main';
 import { useGlobalStore } from '@app/Application';
 import { TUserLogged } from '@app/Domains/Users';
@@ -14,9 +14,8 @@ export const useLoginUser = () => {
     onError(error) {
       toast.error(error.message);
     },
-    onSuccess: (data) => {
-      setLogged();
-      setQueryData(data);
+    onSuccess: async (data) => {
+      await openSession(data.id ?? null, () => setQueryData(data));
       navigate(MAIN_ROUTE);
     },
   });

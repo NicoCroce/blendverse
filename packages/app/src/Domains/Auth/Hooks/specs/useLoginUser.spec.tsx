@@ -12,13 +12,13 @@ import { useLoginUser } from '../useLoginUser';
 
 const {
   navigateMock,
-  setLoggedMock,
+  openSessionMock,
   setQueryDataMock,
   toastErrorMock,
   useMutationMock,
 } = vi.hoisted(() => ({
   navigateMock: vi.fn(),
-  setLoggedMock: vi.fn(),
+  openSessionMock: vi.fn(),
   setQueryDataMock: vi.fn(),
   toastErrorMock: vi.fn(),
   useMutationMock: vi.fn(),
@@ -42,8 +42,8 @@ vi.mock('sonner', () => ({
   },
 }));
 
-vi.mock('@app/Application/Helpers/isLogged', () => ({
-  setLogged: setLoggedMock,
+vi.mock('@app/Infrastructure/Services/session', () => ({
+  openSession: openSessionMock,
 }));
 
 vi.mock('@app/Application/Hooks/useGlobalStore', () => ({
@@ -93,40 +93,87 @@ const mutationContext: MutationFunctionContext = {
   meta: undefined,
 };
 
+const user = {
+  id: 1,
+  ownerId: 10,
+  name: 'John',
+  mail: 'john@example.com',
+  rol: 'Full Admin',
+  theme: 1,
+};
+
+const getOptions = () =>
+  vi.mocked(AuthService.login.useMutation).mock
+    .calls[0][0] as TLoginMutationOptions;
+
 describe('useLoginUser', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     useMutationMock.mockImplementation((options: unknown) => options);
+    openSessionMock.mockResolvedValue(undefined);
   });
 
-  it('stores the logged user and navigates to the main route on success', () => {
+  it('opens the session with the user id and a seed that stores dataUser', async () => {
     render(<Harness />, { wrapper: createWrapper() });
 
-    const options = vi.mocked(AuthService.login.useMutation).mock
-      .calls[0][0] as TLoginMutationOptions;
-    const user = {
-      id: 1,
-      ownerId: 10,
-      name: 'John',
-      mail: 'john@example.com',
-      rol: 'Full Admin',
-      theme: 1,
-    };
+    await getOptions().onSuccess?.(
+      user,
+      loginVariables,
+      undefined,
+      mutationContext,
+    );
 
-    options.onSuccess?.(user, loginVariables, undefined, mutationContext);
+    expect(openSessionMock).toHaveBeenCalledTimes(1);
+    expect(openSessionMock.mock.calls[0][0]).toBe(1);
+    expect(setQueryDataMock).not.toHaveBeenCalled();
 
-    expect(setLoggedMock).toHaveBeenCalledTimes(1);
+    const seed = openSessionMock.mock.calls[0][1] as () => void;
+    seed();
+
     expect(setQueryDataMock).toHaveBeenCalledWith(user);
+  });
+
+  it('navigates to the main route only after openSession finished', async () => {
+    let finish: () => void = () => {};
+    openSessionMock.mockReturnValue(
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+    );
+    render(<Harness />, { wrapper: createWrapper() });
+
+    const pending = getOptions().onSuccess?.(
+      user,
+      loginVariables,
+      undefined,
+      mutationContext,
+    );
+
+    expect(navigateMock).not.toHaveBeenCalled();
+
+    finish();
+    await pending;
+
     expect(navigateMock).toHaveBeenCalledWith(MAIN_ROUTE);
   });
 
-  it('shows the login error without navigating', () => {
+  it('opens the session with null when the user has no id', async () => {
     render(<Harness />, { wrapper: createWrapper() });
 
-    const options = vi.mocked(AuthService.login.useMutation).mock
-      .calls[0][0] as TLoginMutationOptions;
+    await getOptions().onSuccess?.(
+      { ...user, id: undefined } as never,
+      loginVariables,
+      undefined,
+      mutationContext,
+    );
 
-    options.onError?.(
+    expect(openSessionMock.mock.calls[0][0]).toBeNull();
+  });
+
+  it('shows the login error without opening a session or navigating', () => {
+    render(<Harness />, { wrapper: createWrapper() });
+
+    getOptions().onError?.(
       new Error('Credenciales inválidas') as never,
       loginVariables,
       undefined,
@@ -134,7 +181,7 @@ describe('useLoginUser', () => {
     );
 
     expect(toastErrorMock).toHaveBeenCalledWith('Credenciales inválidas');
-    expect(setLoggedMock).not.toHaveBeenCalled();
+    expect(openSessionMock).not.toHaveBeenCalled();
     expect(setQueryDataMock).not.toHaveBeenCalled();
     expect(navigateMock).not.toHaveBeenCalled();
   });

@@ -1,6 +1,7 @@
 export * from './useGetPermissions';
 export * from './useGetRoleByUser';
 export * from './useGetRoles';
+export * from './useLoginGate';
 export * from './useLoginUser';
 export * from './useLogout';
 export * from './useRegisterUser';

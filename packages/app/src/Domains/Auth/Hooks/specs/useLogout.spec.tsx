@@ -1,110 +1,88 @@
-import { render, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../../Auth.service';
 import { useLogout } from '../useLogout';
 
 const {
   mutateMock,
   useMutationMock,
-  isLoggedMock,
-  removeClientMock,
-  removeQueriesMock,
-  clearQueryCacheMock,
-  clearMutationCacheMock,
-  reloadMock,
+  closeSessionAndReloadMock,
+  toastErrorMock,
 } = vi.hoisted(() => ({
   mutateMock: vi.fn(),
   useMutationMock: vi.fn(),
-  isLoggedMock: vi.fn(),
-  removeClientMock: vi.fn(),
-  removeQueriesMock: vi.fn(),
-  clearQueryCacheMock: vi.fn(),
-  clearMutationCacheMock: vi.fn(),
-  reloadMock: vi.fn(),
+  closeSessionAndReloadMock: vi.fn(),
+  toastErrorMock: vi.fn(),
 }));
 
-vi.mock('@app/Application/Helpers/isLogged', () => ({
-  isLogged: isLoggedMock,
+vi.mock('sonner', () => ({
+  toast: { error: toastErrorMock },
 }));
 
-vi.mock('@app/Application/Helpers/Indexdb', () => ({
-  createIDBPersister: () => ({
-    removeClient: removeClientMock,
-  }),
-}));
-
-vi.mock('@app/Infrastructure/Services/queryClient', () => ({
-  queryClient: {
-    removeQueries: removeQueriesMock,
-    getQueryCache: () => ({
-      clear: clearQueryCacheMock,
-    }),
-    getMutationCache: () => ({
-      clear: clearMutationCacheMock,
-    }),
-  },
+vi.mock('@app/Infrastructure/Services/session', () => ({
+  closeSessionAndReload: closeSessionAndReloadMock,
 }));
 
 vi.mock('../../Auth.service', () => ({
   AuthService: {
-    logout: {
-      useMutation: useMutationMock,
-    },
+    logout: { useMutation: useMutationMock },
   },
 }));
 
-const Harness = () => {
-  useLogout();
-  return null;
+type TLogoutOptions = {
+  onSuccess: () => void;
+  onError: () => void;
 };
+
+const getOptions = () =>
+  vi.mocked(AuthService.logout.useMutation).mock
+    .calls[0][0] as unknown as TLogoutOptions;
 
 describe('useLogout', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    useMutationMock.mockReturnValue({ mutate: mutateMock });
-    vi.stubGlobal('location', { reload: reloadMock });
+    useMutationMock.mockReturnValue({ mutate: mutateMock, isPending: false });
   });
 
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
-  it('does not trigger logout when the user is already logged out', () => {
-    isLoggedMock.mockReturnValue(false);
-
-    render(<Harness />);
+  it('does nothing just by mounting', () => {
+    renderHook(() => useLogout());
 
     expect(mutateMock).not.toHaveBeenCalled();
+    expect(closeSessionAndReloadMock).not.toHaveBeenCalled();
+    expect(toastErrorMock).not.toHaveBeenCalled();
   });
 
-  it('triggers logout when a previous session is detected', async () => {
-    isLoggedMock.mockReturnValue(true);
+  it('calls auth.logout when logout is invoked', () => {
+    const { result } = renderHook(() => useLogout());
 
-    render(<Harness />);
+    act(() => result.current.logout());
 
-    await waitFor(() => {
-      expect(mutateMock).toHaveBeenCalledTimes(1);
-    });
+    expect(mutateMock).toHaveBeenCalledTimes(1);
   });
 
-  it('clears persisted client state after a successful logout', async () => {
-    localStorage.setItem('logged', 'true');
-    isLoggedMock.mockReturnValue(true);
+  it('closes the session and reloads after the server confirms', () => {
+    renderHook(() => useLogout());
 
-    render(<Harness />);
+    getOptions().onSuccess();
 
-    const options = vi.mocked(AuthService.logout.useMutation).mock
-      .calls[0][0] as {
-      onSuccess: () => Promise<void>;
-    };
+    expect(closeSessionAndReloadMock).toHaveBeenCalledTimes(1);
+  });
 
-    await options.onSuccess();
+  it('RN6: shows an error and closes nothing when the server fails', () => {
+    renderHook(() => useLogout());
 
-    expect(localStorage.getItem('logged')).toBeNull();
-    expect(removeQueriesMock).toHaveBeenCalledTimes(1);
-    expect(clearQueryCacheMock).toHaveBeenCalledTimes(1);
-    expect(clearMutationCacheMock).toHaveBeenCalledTimes(1);
-    expect(removeClientMock).toHaveBeenCalledTimes(1);
-    expect(reloadMock).toHaveBeenCalledTimes(1);
+    getOptions().onError();
+
+    expect(toastErrorMock).toHaveBeenCalledWith(
+      'No se pudo cerrar la sesión. Revisá la conexión.',
+    );
+    expect(closeSessionAndReloadMock).not.toHaveBeenCalled();
+  });
+
+  it('exposes isPending from the mutation', () => {
+    useMutationMock.mockReturnValue({ mutate: mutateMock, isPending: true });
+    const { result } = renderHook(() => useLogout());
+
+    expect(result.current.isPending).toBe(true);
   });
 });

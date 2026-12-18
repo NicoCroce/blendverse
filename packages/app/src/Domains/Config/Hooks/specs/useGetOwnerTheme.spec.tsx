@@ -9,7 +9,7 @@ const { isLoggedMock, useQueryMock } = vi.hoisted(() => ({
   useQueryMock: vi.fn(),
 }));
 
-vi.mock('@app/Application/Helpers/isLogged', () => ({
+vi.mock('@app/Application/Helpers/session', () => ({
   isLogged: isLoggedMock,
 }));
 

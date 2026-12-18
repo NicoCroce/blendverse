@@ -1,4 +1,4 @@
-import { isLogged } from '@app/Application/Helpers/isLogged';
+import { isLogged } from '@app/Application/Helpers/session';
 import { OwnserSysService } from '../Config.service';
 
 export const useGetOwnerTheme = () => {

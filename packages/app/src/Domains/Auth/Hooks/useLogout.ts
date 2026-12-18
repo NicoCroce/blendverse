@@ -1,32 +1,15 @@
-import { useEffect } from 'react';
+import { toast } from 'sonner';
+import { closeSessionAndReload } from '@app/Infrastructure/Services/session';
 import { AuthService } from '../Auth.service';
-import { isLogged } from '@app/Application/Helpers/isLogged';
-import { createIDBPersister } from '@app/Application/Helpers/Indexdb';
-import { queryClient } from '@app/Infrastructure/Services/queryClient';
 
-const persister = createIDBPersister();
-
-const clearStore = async () => {
-  localStorage.removeItem('logged');
-  queryClient.removeQueries();
-  queryClient.getQueryCache().clear();
-  queryClient.getMutationCache().clear();
-  await persister.removeClient();
-  window.location.reload();
-};
-
+/** Cierra la sesión en todas las pestañas. Si el server no confirma, no cierra ninguna. */
 export const useLogout = () => {
-  const { mutate } = AuthService.logout.useMutation({
-    onSuccess: async () => {
-      await clearStore();
+  const { mutate, isPending } = AuthService.logout.useMutation({
+    onSuccess: closeSessionAndReload,
+    onError: () => {
+      toast.error('No se pudo cerrar la sesión. Revisá la conexión.');
     },
   });
 
-  useEffect(() => {
-    if (isLogged()) {
-      mutate();
-    }
-  }, [mutate]);
-
-  return;
+  return { logout: () => mutate(), isPending };
 };

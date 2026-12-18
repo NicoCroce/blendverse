@@ -14,6 +14,9 @@ import { TrpcApi, trpcClientApi } from './Infrastructure/Services/clientApi';
 import { persistOptions } from './Application/Helpers/persister';
 import { registerSW } from 'virtual:pwa-register';
 import { queryClient } from './Infrastructure/Services/queryClient';
+import { registerSessionSync } from './Infrastructure/Services/session';
+import { AUTH_ROUTE } from './Domains/Auth/Auth.routes';
+import { MAIN_ROUTE } from './Domains/Main/Main.routes';
 
 // las nuevas versiones se activan y recargan solas (registerType: autoUpdate)
 registerSW({ immediate: true });
@@ -24,6 +27,9 @@ window.addEventListener('vite:preloadError', () => {
 });
 
 registerEventViewport(queryClient);
+
+// todas las pestañas muestran al mismo usuario: si una sale, salen todas
+registerSessionSync({ login: AUTH_ROUTE, home: MAIN_ROUTE });
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

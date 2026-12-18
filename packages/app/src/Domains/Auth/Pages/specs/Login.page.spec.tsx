@@ -1,11 +1,15 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useLogout } from '../../Hooks/useLogout';
+import { useLoginGate } from '../../Hooks/useLoginGate';
 import { LoginPage } from '../Login.page';
 
-vi.mock('../../Hooks/useLogout', () => ({
-  useLogout: vi.fn(),
+vi.mock('../../Hooks/useLoginGate', () => ({
+  useLoginGate: vi.fn(),
+}));
+
+vi.mock('@app/Application', () => ({
+  Spinner: () => <div>spinner</div>,
 }));
 
 vi.mock('../../Components', () => ({
@@ -39,12 +43,12 @@ vi.mock('../../Components', () => ({
 describe('LoginPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useLoginGate).mockReturnValue({ isChecking: false });
   });
 
-  it('logs out stale sessions on mount and renders the login layout', () => {
+  it('renders the layout and the login form when not checking', () => {
     render(<LoginPage />);
 
-    expect(useLogout).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('auth-layout')).toHaveAttribute(
       'data-background',
       '/images/login.png',
@@ -52,5 +56,15 @@ describe('LoginPage', () => {
     expect(screen.getByText('Iniciar sesión')).toBeDefined();
     expect(screen.getByText('MacroGest - Macrosistemas')).toBeDefined();
     expect(screen.getByText('login-form')).toBeDefined();
+    expect(screen.queryByText('spinner')).toBeNull();
+  });
+
+  it('renders the spinner and not the form while checking the session', () => {
+    vi.mocked(useLoginGate).mockReturnValue({ isChecking: true });
+
+    render(<LoginPage />);
+
+    expect(screen.getByText('spinner')).toBeDefined();
+    expect(screen.queryByText('login-form')).toBeNull();
   });
 });
