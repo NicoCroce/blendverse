@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { RenewPassword } from '../RenewPassword.usecase';
 import { AppError, RequestContext } from '@server/Application';
 
-vi.mock('@server/utils/bcrypt', () => ({
+vi.mock('@server/Infrastructure/utils/bcrypt', () => ({
   getCryptedPassword: vi.fn((pw: string) => `hashed:${pw}`),
 }));
 

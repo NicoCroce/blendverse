@@ -19,7 +19,7 @@ vi.mock('@server/domains/Ownersys', async () => {
 import { Ownersys } from '@server/domains/Ownersys';
 import { User } from '@server/domains/Users';
 
-vi.mock('@server/utils/JWT', () => ({
+vi.mock('@server/Infrastructure/utils/JWT', () => ({
   generateToken: vi.fn(() => 'signed-token'),
 }));
 

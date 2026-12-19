@@ -54,6 +54,14 @@
     "**/*": "prettier --write --ignore-unknown"
   },
   "engines": {
-    "node": ">=v22.6.0"
+    "node": ">=22.22.2 <23"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.24.0",
+      "onFail": "download"
+    }
   }
 }
