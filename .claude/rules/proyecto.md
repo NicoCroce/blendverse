@@ -44,7 +44,7 @@ Puertos del server: gestDoc y macrogest-core 5500, macro-e-commerce 5500, backof
 1. `pnpm server:dev` **no sirve para probar**: abre un túnel a la base de producción.
 2. **No hay una base local armada ni usuarios de prueba.** `with-local-db.mjs` necesita `packages/server/.env.pruebas`; si falta, se le pide al responsable. Las URL de servicios van a `localhost` (`CORE_BASE_URL` no puede quedar vacía): la tienda crea los pedidos en `CORE_BASE_URL`, así que probarla requiere un `macrogest-core` local.
 3. Varios productos ya tienen desvíos de `pnpm lint` y `pnpm arch`. Lo que se exige es **no sumar ninguno**: comparar contra la rama principal.
-4. Las skills `blendverse-*` citan archivos de la base. Si el producto no tiene uno, leerlo en `blendverse` (rama `macrosistemas`) o imitar el más parecido del producto.
+4. Las skills `blendverse-*` citan archivos de la base. Si el producto no tiene uno, imitar el más parecido del producto; si no alcanza, leerlo en `blendverse`, rama `macrosistemas` (`gh api` o un clon temporal: no todos lo tienen en el contenedor).
 
 En `macro-ui`: `pnpm tsc` y `pnpm build`.
 

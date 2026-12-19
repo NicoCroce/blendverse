@@ -58,6 +58,10 @@ funcionalidad, un caso de uso o una regla ambigua.
 
 ## Proceso (iterativo; se puede volver atrás)
 
+**Antes de la ronda 0.** Guardá el pedido **textual** del usuario (lo que escribió, sin reescribirlo; sin
+credenciales ni datos personales) y revisá en el código cada supuesto técnico que traiga («el token no
+se comparte», «eso ya valida»). Si uno no es cierto, decíselo antes de diseñar sobre él.
+
 **Ronda 0 — Entender.** Reformulá la idea en 2-3 líneas y pedí confirmación. Preguntá: qué problema
 resuelve, para quién (rol), qué pasa hoy sin esto, qué cambia si sale bien y cómo se mide.
 
@@ -93,8 +97,10 @@ al plan como "Preguntas abiertas" con un responsable sugerido.
 
 ## Salida: el plan
 
-Antes de escribir, mostrá un **resumen del plan** (objetivo, alcance, decisiones clave, fases) y
-preguntá si se guarda o si falta algo.
+Antes de escribir, mostrá un **resumen del plan** (objetivo, alcance, decisiones clave, fases) y la
+tabla **«Pediste → se propone → diferencia y por qué»**, y preguntá si se guarda o si falta algo. La
+tabla incluye lo que se agregó, se cambió o quedó afuera respecto del pedido textual, y los supuestos
+que resultaron falsos. Si algo de la propuesta difiere y no está en la tabla, no está aprobado.
 
 Al confirmarse, escribí el archivo en:
 
@@ -116,6 +122,11 @@ Estructura del archivo (omití una sección solo si de verdad no aplica, y decí
 
 Fecha: AAAA-MM-DD · Estado: Propuesta · Origen: <quién/qué la motivó>
 
+## Pedido original
+
+(El texto del usuario, citado, y debajo la tabla «Pediste → se propone → diferencia y por qué». Si el
+pedido cambia durante el trabajo, se agrega lo nuevo: no se reescribe lo anterior.)
+
 ## 1. Resumen
 
 ## 2. Problema y objetivo
@@ -127,6 +138,10 @@ Fecha: AAAA-MM-DD · Estado: Propuesta · Origen: <quién/qué la motivó>
 ## 5. Casos de uso por funcionalidad (F1-CU1…: actor, precondición, flujo principal, alternativos y errores, resultado)
 
 ## 6. Reglas a cumplir (RN1, RN2…: verificables, con las funcionalidades o casos de uso que gobiernan)
+
+(Cada CU y cada RN indica entre corchetes en qué repositorios se cumple, por ejemplo
+`[macrogest-core, macro-e-commerce]`. Si en uno se cumple solo en parte o no se cumple, se dice cuál y
+por qué.)
 
 ## 7. Datos, contrato y scripts SQL
 

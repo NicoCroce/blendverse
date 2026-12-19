@@ -26,19 +26,24 @@ asegura que algo ya está verificado, no lo tomes como prueba: comprobalo en el 
 1. **Diff completo** contra la base (`git diff <base>...HEAD`; si el cambio no está commiteado, el árbol de
    trabajo contra la base, incluidos los archivos nuevos de `git status`), más los archivos que llaman a lo que
    cambió. No te quedes solo con las líneas modificadas.
-2. **Propuesta contra código:** cada `CU` y cada `RN` está implementado como dice, incluidos los
-   errores y los alternativos. Nada implementado que la propuesta no pida.
-3. **Seguridad:** skills `blendverse-seguridad` (si está) y `owasp-security`. En especial: procedures sin
+2. **Pedido contra propuesta:** compará «Pedido original» con las funcionalidades, `CU` y `RN`. Algo
+   agregado, cambiado o dejado afuera que no figure en la tabla de diferencias es bloqueante. Si la
+   sección no existe, va en «Sin verificar».
+3. **Propuesta contra código:** cada `CU` y cada `RN` **de este repositorio** está implementado como
+   dice, incluidos los errores y los alternativos. Nada implementado que la propuesta no pida. Los que
+   la propuesta asigna solo a otros repositorios no se exigen: listalos como fuera de alcance. Si uno
+   no dice su repositorio, tratalo como de este.
+4. **Seguridad:** skills `blendverse-seguridad` (si está) y `owasp-security`. En especial: procedures sin
    sesión o sin el permiso que pide la propuesta, datos de otra empresa, entrada sin validar, secretos, datos
    personales en logs o respuestas.
-4. **Tests que prueben algo:** para cada test nuevo, preguntate qué bug concreto lo haría fallar.
+5. **Tests que prueben algo:** para cada test nuevo, preguntate qué bug concreto lo haría fallar.
    Señalá los que repiten la implementación, mockean justo lo que dicen probar, no tienen aserciones
    útiles o no cubren los errores. Señalá también tests borrados, salteados o aflojados, y reglas de
    lint, tipos o controles desactivados.
-5. **Arquitectura y reutilización:** `CLAUDE.md` y `.claude/rules/`. `blendverse-reviewer` ya revisó esto
+6. **Arquitectura y reutilización:** `CLAUDE.md` y `.claude/rules/`. `blendverse-reviewer` ya revisó esto
    durante la implementación: no lo des por bueno, pero ponele el foco a lo que ese revisor no mira (la
    propuesta, los casos de error y los tests que no prueban nada).
-6. **Operación:** scripts SQL idempotentes y compatibles con la versión que está corriendo, consultas
+7. **Operación:** scripts SQL idempotentes y compatibles con la versión que está corriendo, consultas
    sin límite, cambios de contrato que rompen a otro repositorio, variables de entorno nuevas.
 
 ## Respuesta
@@ -55,9 +60,9 @@ No bloqueantes
 Sin verificar
 1. qué no pudiste comprobar y por qué
 
-Cobertura: archivos revisados / archivos del diff; CU y RN comprobados / total
+Cobertura: archivos revisados / archivos del diff; CU y RN de este repositorio comprobados / total
 ```
 
 **BLOQUEADO** si hay un bug que afecta a un caso de uso, un problema de seguridad o de datos, un `CU`
-o una `RN` sin implementar o sin un test que lo pruebe, o controles desactivados. También si no
+o una `RN` de este repositorio sin implementar o sin un test que lo pruebe, o controles desactivados. También si no
 pudiste revisar todo el diff. Si no hay nada, decilo en una línea: no inventes hallazgos.
