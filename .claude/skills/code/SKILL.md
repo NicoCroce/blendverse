@@ -92,8 +92,7 @@ usuario, no nombres de clases).
 1. **Estimar el tamaño** explorando el código (funcionalidades parecidas, componentes y módulos):
    - **Chico** (un ajuste, un texto, un bug acotado, sin datos ni permisos nuevos **y sin tocar una zona
      roja**): no se analiza, pero pasa por las Fases 2 y 3 igual que todo.
-     Confirmar en una línea qué se va a hacer y seguir; los criterios de aceptación y los `CU` y `RN`
-     mínimos se anotan en el commit y el PR.
+     Confirmar en una línea qué se va a hacer, escribir una **propuesta mínima** y seguir.
    - **Mediano:** análisis liviano (abajo).
    - **Grande o ambiguo** (varias pantallas, datos nuevos, pagos, permisos, varias funcionalidades):
      recomendar el `/analyze` completo y preguntar si se hace antes o se sigue en liviano.
@@ -101,19 +100,24 @@ usuario, no nombres de clases).
    cambia el diseño (quién lo usa y con qué permisos, alcance, casos borde, datos y contrato, qué se
    reutiliza), con tu recomendación primero. Después, 2 o 3 razones por las que podría fallar y una
    alternativa más simple. Se **desafía** la propuesta, pero no se bloquea: si el usuario responde
-   «dale», se sigue. Si dice **«sin analizar»**, se salta esto y se anota que no hubo propuesta (los controles de las
-   Fases 2 y 3 no se saltean nunca).
+   «dale», se sigue. Si dice **«sin analizar»**, se saltan las preguntas y se escribe la propuesta mínima, anotando que
+   no hubo análisis (los controles de las Fases 2 y 3 no se saltean nunca).
 3. **Escribir una propuesta liviana** en `Features/<feature>/propuesta.md` (nombre corto en minúsculas,
    sin tildes y con guiones; no pisar una existente) con la plantilla de `.claude/skills/analyze/SKILL.md` pero breve:
    «Estado: propuesta liviana», funcionalidades, casos de uso, reglas, decisiones, criterios de
    aceptación y un plan corto. Mostrar el resumen y pedir el OK antes de seguir.
+4. **Toda propuesta**, también la mínima, lleva la sección «Pedido original» (texto del usuario y
+   diferencias) y en cada `CU` y `RN` los repositorios donde se cumple. La mínima es eso, los `CU` y
+   `RN` indispensables y los criterios de aceptación, en pocas líneas: el revisor y el cierre la
+   necesitan.
 
 **0.3 Preparar la implementación**
 
 1. **Leer la propuesta entera** y extraer funcionalidades, casos de uso, reglas, criterios de
    aceptación, plan, impacto por repositorio, preguntas abiertas y decisiones. Verificar la regla de
-   oro: si falta algo, completarlo ahora con el usuario (y anotarlo en la propuesta). Resolver las
-   preguntas abiertas que bloquean.
+   oro: si falta algo, completarlo ahora con el usuario (y anotarlo en la propuesta). Si no tiene
+   «Pedido original» o no dice en qué repositorio va cada `CU` y `RN`, preguntarlo y agregarlo: el
+   pedido textual no se inventa. Resolver las preguntas abiertas que bloquean.
 2. **Leer** el `CLAUDE.md` y las skills de cada repo afectado, y la feature de referencia que citan.
 3. **Estado de los repos afectados:** rama actual, cambios sin commitear, y que la rama
    principal esté al día (`git fetch`; `pull --ff-only`). Crear la rama `feat/<feature>` en cada uno y correr
