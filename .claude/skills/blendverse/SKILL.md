@@ -153,7 +153,7 @@ Corré en este orden y con Node 22 (`.nvmrc`):
 
 Si algo falla, vuelve al loop de la fase 5 con el worker dueño de esos archivos. Si un test ya fallaba antes del cambio (comprobalo con `git stash` solo si hace falta), no es tuyo: reportalo aparte.
 
-Después lanzá el agente `blendverse-reviewer` con la lista de archivos cambiados y los criterios de aceptación. Sus hallazgos bloqueantes vuelven al loop; los menores van al reporte.
+Después lanzá el agente `blendverse-reviewer` con la lista de archivos cambiados y los criterios de aceptación. Sus hallazgos bloqueantes vuelven al loop, todos juntos; los menores van al reporte. Después del arreglo, el **mismo** revisor (`SendMessage`) verifica solo lo corregido: no se lanza otro ni se relee todo. Máximo 3 rondas.
 
 ## 7. Reporte
 
