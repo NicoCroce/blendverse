@@ -91,7 +91,7 @@ usuario, no nombres de clases).
 
 1. **Estimar el tamaño** explorando el código (funcionalidades parecidas, componentes y módulos):
    - **Chico** (un ajuste, un texto, un bug acotado, sin datos ni permisos nuevos **y sin tocar una zona
-     roja**): no se analiza, pero pasa por las Fases 2 y 3 igual que todo.
+     roja**): no se analiza y se valida por el **camino corto** de la Fase 2.
      Confirmar en una línea qué se va a hacer, escribir una **propuesta mínima** y seguir.
    - **Mediano:** análisis liviano (abajo).
    - **Grande o ambiguo** (varias pantallas, datos nuevos, pagos, permisos, varias funcionalidades):
@@ -101,7 +101,7 @@ usuario, no nombres de clases).
    reutiliza), con tu recomendación primero. Después, 2 o 3 razones por las que podría fallar y una
    alternativa más simple. Se **desafía** la propuesta, pero no se bloquea: si el usuario responde
    «dale», se sigue. Si dice **«sin analizar»**, se saltan las preguntas y se escribe la propuesta mínima, anotando que
-   no hubo análisis (los controles de las Fases 2 y 3 no se saltean nunca).
+   no hubo análisis (los controles que corresponden a su tamaño en las Fases 2 y 3 no se saltean nunca).
 3. **Escribir una propuesta liviana** en `Features/<feature>/propuesta.md` (nombre corto en minúsculas,
    sin tildes y con guiones; no pisar una existente) con la plantilla de `.claude/skills/analyze/SKILL.md` pero breve:
    «Estado: propuesta liviana», funcionalidades, casos de uso, reglas, decisiones, criterios de
@@ -141,7 +141,7 @@ usuario, no nombres de clases).
 
 ## Fase 1 — Implementar (por repositorio, en el orden de la ficha)
 
-1. **Repositorio con arquitectura blendverse:** leer `.claude/skills/blendverse/SKILL.md` y seguir sus fases 2 a 6 con la propuesta como evaluación funcional ya hecha (no se repite la fase 1). Su plan de estructura, sus workers, su QA y sus límites valen tal cual. Si el pedido es chico, vale también su vía rápida (fase 0). Diferencias:
+1. **Repositorio con arquitectura blendverse:** leer `.claude/skills/blendverse/SKILL.md` y seguir sus fases 2 a 6 con la propuesta como evaluación funcional ya hecha (no se repite la fase 1). Su plan de estructura, sus workers, su QA y sus límites valen tal cual. Si el pedido es chico, vale también su vía rápida (fase 0), sin `blendverse-reviewer` si va por el camino corto. Diferencias:
    - En la tabla del plan, cada fila indica los `CU` y las `RN` que cubre.
    - Se commitea por tarea, en la rama `feat/<feature>`, cuando sus tests pasan y **después** de revisar su diff.
    - A `blendverse-reviewer` se le pasa el rango `git diff origin/<rama principal>...HEAD`: con todo commiteado, `git diff` a secas sale vacío.
@@ -153,7 +153,33 @@ usuario, no nombres de clases).
 5. Commits con Conventional Commits, asunto en minúsculas, sin atribución de IA y nunca con `--no-verify`.
 6. Si aparece algo que contradice la propuesta o queda fuera de alcance, no se resuelve en silencio: se anota y se consulta.
 
+**Al terminar la Fase 1 de un trabajo mediano o grande**, dejar en la propuesta lo que la validación
+necesita (ramas y commits por repo, tareas hechas, decisiones, cómo levantar el entorno, pendientes) y
+proponer seguir la Fase 2 en una **sesión nueva** con `/code <feature>`: arrastrar toda la conversación
+encarece y demora cada paso. Si el usuario prefiere seguir en la misma, se sigue. Al retomar una
+propuesta ya implementada, se verifica el estado real de las ramas y se arranca en la Fase 2, sin
+repetir lo hecho.
+
 ## Fase 2 — Validar de punta a punta
+
+**Camino corto** (cambio chico, 1 o 2 archivos de código más sus tests, sin datos, permisos ni
+contratos nuevos, y sin zona roja según `red-zones.mjs` y tu propio criterio): solo los puntos 1 y 2, la
+prueba real de lo que cambió (4 o 5) y el revisor (9). Sin auditorías aparte ni matriz completa: alcanza
+una línea por `CU` o `RN` tocado. Acá el revisor se lanza con `model: sonnet` y
+reemplaza a `blendverse-reviewer`: es una sola revisión, no dos. Ante la duda, o si toca una zona roja,
+va el camino completo.
+
+**Quién prueba (puntos 4 y 5):** vos levantás el entorno y escribís la lista de pasos; la ejecuta el agente
+`probador` (Haiku), así las capturas y respuestas no se acumulan en esta conversación.
+
+- Sin base local armada no hay prueba del server: pedírsela al responsable (ver la ficha), no simular un «OK».
+- Pasarle las URLs locales, dónde está el usuario de prueba y los pasos numerados. Cada paso lleva una
+  acción concreta, el resultado esperado exacto y el `CU` o la `RN` que cubre. «Probar que ande» no es un paso.
+- Un solo `probador` a la vez en el navegador. Si son 1 o 2 pasos, hacelos vos: no vale el arranque.
+- Controlar que estén todos los pasos y que cada `OK` traiga evidencia. Un `OK` sin evidencia cuenta como no
+  verificado. Toda `FALLA` o `DUDA` la mirás vos, y corregís vos.
+- En zona roja (permisos, datos de otra empresa o usuario, pagos), repetí vos al menos un caso denegado.
+- Los comandos (tests, lint, tipos, controles) los corrés vos directo, sin subagente.
 
 Cada punto se ejecuta de verdad y se reporta con su resultado:
 
@@ -187,11 +213,23 @@ Cada punto se ejecuta de verdad y se reporta con su resultado:
    fork de esta conversación, con las instrucciones de `.claude/agents/revisor-independiente.md`).
    Pasarle **solo** la ruta del repo, la rama base y la ruta de la propuesta: ni tu resumen ni tus
    conclusiones.
-   - **BLOQUEADO:** corregir cada bloqueante, repetir los chequeos y lanzar **otro revisor nuevo** sobre
-     el diff completo. Si un hallazgo es falso, demostrarlo en el código y anotarlo en el PR; no se
+   - **La primera revisión es siempre completa**, sobre todo el diff contra la base.
+   - **Modelo:** el del agente (Opus, esfuerzo medio). Con `model: sonnet` solo en el camino corto; si al
+     revisar aparece una zona roja o el cambio deja de ser chico, se lanza el de Opus. Nunca Haiku.
+   - **BLOQUEADO:** corregir **todos** los bloqueantes juntos, repetir los chequeos y pedirle al **mismo
+     revisor** (`SendMessage`) que verifique solo el arreglo: pasarle el commit que revisó y el nuevo, sin
+     tus conclusiones. Si ya no está disponible, uno nuevo con esos dos commits y el veredicto anterior
+     textual. Si un hallazgo es falso, demostrarlo en el código y anotarlo en el PR; no se
      descarta en silencio.
-   - Tras 3 rondas bloqueadas, parar y pasarle el caso al responsable.
-   - Cualquier cambio de código posterior al veredicto lo invalida: se vuelve a revisar.
+   - **Cambio de código posterior al veredicto:** lo invalida, y se revisa igual, acotado a ese cambio.
+   - **Se repite la revisión completa** solo si el cambio desde la última revisión agrega una funcionalidad
+     o un endpoint, toca una zona roja que esa revisión no cubrió, o supera unas 200 líneas sin contar tests.
+   - **Sin cambio de código no hay revisor:** una decisión del usuario, la propuesta, la documentación o la
+     descripción del PR no lanzan otra ronda. Si la decisión resuelve un bloqueante sin tocar código, se
+     anota en la propuesta y en el PR como «aceptado por <quién>», y el veredicto vale como APROBADO con
+     esa excepción. En zona roja, solo puede aceptarlo el responsable.
+   - **Tope: 3 rondas por PR**, contando todas, completas o acotadas, aprobadas o no. Si hace falta una
+     cuarta, parar y pasarle el caso al responsable, que decide si se sigue.
 
 ## Fase 3 — PR y merge
 
@@ -208,8 +246,8 @@ Cada punto se ejecuta de verdad y se reporta con su resultado:
    verde. Si no tiene, pegar en el PR la salida de los controles corridos en local sobre ese commit.
 4. **Zona roja:** si falta la aprobación del responsable, pasar el enlace del PR y **terminar acá**. Al retomar,
    comprobar que es posterior al último commit.
-5. **Proponer el merge** (preguntar de nuevo) solo con: controles en verde, revisor en APROBADO sobre ese mismo
-   commit y, si corresponde, la aprobación del responsable. Orden: el de la ficha. Un PR que trae la base
+5. **Proponer el merge** (preguntar de nuevo) solo con: controles en verde, revisor en APROBADO sobre el último
+   commit con cambios de código y, si corresponde, la aprobación del responsable. Orden: el de la ficha. Un PR que trae la base
    blendverse va con merge commit, nunca con squash. Después: volver el checkout a la rama principal
    actualizada y borrar la rama local.
 
