@@ -36,5 +36,5 @@
   "scripts/ci/base.mjs": "7519cc185b6390a742edfcf8befbc3727d285573",
   "scripts/ci/red-zones.json": "daace110b09797a84418cf149bd011b6981bd4de",
   "scripts/ci/red-zones.mjs": "fccc251680530413a396045c6b9f7353e0fed576",
-  "scripts/ci/with-local-db.mjs": "d1615c5a5ece5b24436e893da4d3974e5f9153d0"
+  "scripts/ci/with-local-db.mjs": "ee9e8d871a786b07d3f060bd3efe697f22b4276c"
 }

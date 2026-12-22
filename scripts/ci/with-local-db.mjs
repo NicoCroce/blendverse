@@ -126,6 +126,17 @@ export const remoteServices = (fileEnv) =>
     )
     .map(([name]) => name);
 
+/**
+ * SMTP que no entrega nada (puerto 9, descarte). Con las variables vacías, algunos productos no
+ * arrancan.
+ */
+const NO_MAIL = {
+  EMAIL_SMTPSERVER: '127.0.0.1',
+  EMAIL_SMTPPORT: '9',
+  EMAIL_SMTPUSER: 'sin-correo',
+  EMAIL_SMTPPASSWORD: 'sin-correo',
+};
+
 /** Sin mails ni tareas programadas, diga lo que diga el `.env`. */
 export const silenced = (env) => ({
   ...env,
@@ -134,6 +145,7 @@ export const silenced = (env) => ({
       .filter((name) => name.startsWith('EMAIL_'))
       .map((name) => [name, '']),
   ),
+  ...NO_MAIL,
   SCHEDULER_ENABLED: 'false',
 });
 
