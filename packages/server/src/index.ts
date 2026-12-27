@@ -1,7 +1,7 @@
 //require('module-alias/register');
 import dotenv from 'dotenv';
 dotenv.config();
-import express, { Request, Express, Response } from 'express';
+import express, { Express } from 'express';
 import { initMiddlewares } from './Infrastructure/Middlewares';
 import {
   initSequelize,
@@ -49,10 +49,6 @@ initMiddlewares(app);
   InstanceMainRouter(app);
   relateModels();
   connect();
-
-  app.get('/', (_req: Request, res: Response) => {
-    res.send('Express + TypeScript Server 😁');
-  });
 
   app.listen(port, () => {
     console.log(
