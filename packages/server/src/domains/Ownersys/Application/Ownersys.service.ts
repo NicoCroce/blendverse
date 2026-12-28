@@ -1,20 +1,20 @@
 ﻿import { executeUseCase } from '@server/Application';
 import { Ownersys } from '../Domain';
 import { IUpdateTheme, IGetOwnerTheme, IGetOwnersys } from './ownersys.types';
-import { ChangeTheme, GetOwnerTheme, GetOwnersys } from './UseCases';
+import { ChangeTheme, GetOwnerTheme, GetOwnOwnersys } from './UseCases';
 
 export class OwnersysService {
   constructor(
     private readonly _changeTheme: ChangeTheme,
     private readonly _getOwnerTheme: GetOwnerTheme,
-    private readonly _getOwnersys: GetOwnersys,
+    private readonly _getOwnOwnersys: GetOwnOwnersys,
   ) {}
   async getOwnersys({
     input,
     requestContext,
   }: IGetOwnersys): Promise<Ownersys | null> {
     return executeUseCase({
-      useCase: this._getOwnersys,
+      useCase: this._getOwnOwnersys,
       input,
       requestContext,
     });

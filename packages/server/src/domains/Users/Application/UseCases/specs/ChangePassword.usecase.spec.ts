@@ -46,7 +46,11 @@ describe('ChangePassword usecase', () => {
 
     await expect(
       useCase.execute({
-        input: { password: 'old', newPassword: 'new', rePassword: 'new' },
+        input: {
+          password: 'old',
+          newPassword: 'new12345',
+          rePassword: 'new12345',
+        },
         requestContext,
       }),
     ).rejects.toThrow('No se puede validar el usuario');
@@ -60,7 +64,11 @@ describe('ChangePassword usecase', () => {
 
     await expect(
       useCase.execute({
-        input: { password: 'old', newPassword: 'new123', rePassword: 'new123' },
+        input: {
+          password: 'old',
+          newPassword: 'new12345',
+          rePassword: 'new12345',
+        },
         requestContext,
       }),
     ).resolves.toBeUndefined();
@@ -80,9 +88,29 @@ describe('ChangePassword usecase', () => {
 
     await expect(
       useCase.execute({
-        input: { password: 'old', newPassword: 'new', rePassword: 'new' },
+        input: {
+          password: 'old',
+          newPassword: 'new12345',
+          rePassword: 'new12345',
+        },
         requestContext,
       }),
     ).rejects.toThrow('No se pudo cambiar la constraseña');
   });
+
+  it.each(['', '1234567'])(
+    'rechaza con 400 la contraseña corta "%s" sin guardarla',
+    async (newPassword) => {
+      const repository = { changePassword: vi.fn() };
+      const useCase = new ChangePassword(repository as never, {} as never);
+
+      await expect(
+        useCase.execute({
+          input: { password: 'old', newPassword, rePassword: newPassword },
+          requestContext,
+        }),
+      ).rejects.toMatchObject({ statusCode: 400 });
+      expect(repository.changePassword).not.toHaveBeenCalled();
+    },
+  );
 });

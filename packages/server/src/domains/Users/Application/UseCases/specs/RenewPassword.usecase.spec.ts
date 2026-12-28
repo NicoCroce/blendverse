@@ -60,4 +60,20 @@ describe('RenewPassword usecase', () => {
       }),
     ).rejects.toThrow(AppError);
   });
+
+  it.each(['', '1234567'])(
+    'rechaza con 400 la contraseña corta "%s" sin guardarla',
+    async (newPassword) => {
+      const repository = { renewPassword: vi.fn() };
+      const useCase = new RenewPassword(repository as never);
+
+      await expect(
+        useCase.execute({
+          input: { mail: 'u@t.com', newPassword, rePassword: newPassword },
+          requestContext,
+        }),
+      ).rejects.toMatchObject({ statusCode: 400 });
+      expect(repository.renewPassword).not.toHaveBeenCalled();
+    },
+  );
 });

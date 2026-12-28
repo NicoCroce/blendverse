@@ -1,5 +1,6 @@
 import { AppError, IUseCase } from '@server/Application';
 import { IRenewPassword, UserRepository } from '@server/domains/Users';
+import { UserPassword } from '../../Domain/ValueObjects/UserPassword.value';
 import { getCryptedPassword } from '@server/Infrastructure/utils/bcrypt';
 
 export class RenewPassword implements IUseCase<void> {
@@ -12,11 +13,12 @@ export class RenewPassword implements IUseCase<void> {
     if (newPassword !== rePassword) {
       throw new AppError('Las contraseñas nuevas no coinciden');
     }
+    const { value: validPassword } = new UserPassword(newPassword);
 
     try {
       await this.usersRepository.renewPassword({
         mail,
-        password: getCryptedPassword(newPassword),
+        password: getCryptedPassword(validPassword),
         requestContext,
       });
     } catch (error) {

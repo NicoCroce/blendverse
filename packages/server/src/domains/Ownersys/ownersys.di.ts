@@ -4,6 +4,7 @@ import {
   ChangeTheme,
   GetOwnerTheme,
   GetOwnersys,
+  GetOwnOwnersys,
 } from './Application';
 import {
   OwnersysController,
@@ -16,6 +17,7 @@ export const ownersysApp = {
   ownersysService: asClass(OwnersysService),
   ownersysController: asClass(OwnersysController),
   _getOwnersys: asClass(GetOwnersys),
+  _getOwnOwnersys: asClass(GetOwnOwnersys),
   _changeTheme: asClass(ChangeTheme),
   _getOwnerTheme: asClass(GetOwnerTheme),
 };
