@@ -2,6 +2,7 @@ import { AppError, executeUseCase, IUseCase } from '@server/Application';
 import { ValidateUserPassword } from './ValidateUserPassword.usecase';
 import { IChangePassword } from '../users.types';
 import { UserRepository } from '../../Domain/User.repository';
+import { UserPassword } from '../../Domain/ValueObjects/UserPassword.value';
 import { getCryptedPassword } from '@server/Infrastructure/utils/bcrypt';
 
 export class ChangePassword implements IUseCase<void> {
@@ -17,6 +18,8 @@ export class ChangePassword implements IUseCase<void> {
     if (newPassword !== rePassword) {
       throw new AppError('Las contraseñas nuevas no coinciden');
     }
+    const { value: validPassword } = new UserPassword(newPassword);
+
     const user = await executeUseCase({
       useCase: this._validateUserPassword,
       input: { id: requestContext.values.userId, password },
@@ -27,7 +30,7 @@ export class ChangePassword implements IUseCase<void> {
 
     try {
       await this.usersRepository.changePassword({
-        password: getCryptedPassword(newPassword),
+        password: getCryptedPassword(validPassword),
         requestContext,
       });
     } catch {
