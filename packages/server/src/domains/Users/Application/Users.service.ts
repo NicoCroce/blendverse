@@ -8,7 +8,7 @@ import {
   ChangePassword,
   GetSelectUser,
   GetEmailsByUsersId,
-} from './';
+} from './UseCases';
 import {
   IChangePassword,
   IDeleteUser,

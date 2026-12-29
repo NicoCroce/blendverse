@@ -1,5 +1,5 @@
 import { useGetTheme } from './useGetTheme';
-import { useGetOwnerTheme } from '@app/Domains/Config';
+import { useGetOwnerTheme } from '@app/Domains/Config/Hooks/useGetOwnerTheme';
 
 export const useChangeTheme = () => {
   const { dataOwnerTheme } = useGetOwnerTheme();

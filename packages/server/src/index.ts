@@ -3,11 +3,9 @@ import dotenv from 'dotenv';
 dotenv.config();
 import express, { Express } from 'express';
 import { initMiddlewares } from './Infrastructure/Middlewares';
-import {
-  initSequelize,
-  connect,
-  relateModels,
-} from './Infrastructure/Database';
+import { initSequelize, connect } from './Infrastructure/Database';
+// Antes de initSequelize: ver specs/startupModels.spec.ts.
+import { relateModels } from './Infrastructure/Database/relations';
 
 // Validación de variables de entorno críticas
 const requiredEnvVars = ['URL_CLIENT', 'CORE_BASE_URL', 'SECRET_KEY'];

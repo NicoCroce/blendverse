@@ -1,4 +1,4 @@
-import { permissionsController } from '../..';
+import { permissionsController } from '../../permissions.di';
 
 export const PermissionsRoutes = () => {
   const { getPermissions, getRoles, getPermissionByUser, getRoleByUser } =

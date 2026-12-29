@@ -6,10 +6,8 @@ import {
   GetOwnersys,
   GetOwnOwnersys,
 } from './Application';
-import {
-  OwnersysController,
-  OwnersysRepositoryImplementation,
-} from './Infrastructure';
+import { OwnersysController } from './Infrastructure/Controllers';
+import { OwnersysRepositoryImplementation } from './Infrastructure/Database';
 import { container } from '@server/Infrastructure/di/Container';
 
 export const ownersysApp = {

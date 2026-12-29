@@ -1,4 +1,4 @@
-import { themesController } from '../..';
+import { themesController } from '../../themes.di';
 
 export const ThemeRoutes = () => {
   const { getAllThemes, getTheme } = themesController();

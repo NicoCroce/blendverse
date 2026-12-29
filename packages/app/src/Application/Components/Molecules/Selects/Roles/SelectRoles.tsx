@@ -1,6 +1,6 @@
 import { FieldValues, Path, UseFormReturn } from 'react-hook-form';
 import { SelectBase } from '@blendverse/web';
-import { useGetRoles } from '@app/Domains/Auth';
+import { useGetRoles } from '@app/Domains/Auth/Hooks/useGetRoles';
 import { useMemo } from 'react';
 
 interface SelectRolesProps<T extends FieldValues> {

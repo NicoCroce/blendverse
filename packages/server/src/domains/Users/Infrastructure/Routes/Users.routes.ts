@@ -1,4 +1,4 @@
-import { usersController } from '../..';
+import { usersController } from '../../users.di';
 
 export const UserRoutes = () => {
   const {

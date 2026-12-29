@@ -5,7 +5,7 @@ import {
   RestorePassword,
   RenewPasswordAuth,
 } from './Application/UseCases';
-import { AuthController } from './Infrastructure';
+import { AuthController } from './Infrastructure/Controllers';
 import { AuthRepositoryImplementation } from './Infrastructure/Database/AuthRepository.implementation';
 import { container } from '@server/Infrastructure/di/Container';
 

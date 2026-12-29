@@ -1,5 +1,6 @@
 import { AppError, IUseCase } from '@server/Application';
-import { IRenewPassword, UserRepository } from '@server/domains/Users';
+import { UserRepository } from '../../Domain';
+import { IRenewPassword } from '../users.types';
 import { UserPassword } from '../../Domain/ValueObjects/UserPassword.value';
 import { getCryptedPassword } from '@server/Infrastructure/utils/bcrypt';
 

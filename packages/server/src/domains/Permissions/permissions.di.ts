@@ -1,8 +1,6 @@
 import { asClass } from 'awilix';
-import {
-  PermissionsController,
-  PermissionsRepositoryImplementation,
-} from './Infrastructure';
+import { PermissionsController } from './Infrastructure/Controllers';
+import { PermissionsRepositoryImplementation } from './Infrastructure/Database';
 import {
   AssociateUserToRole,
   GetPermissions,
