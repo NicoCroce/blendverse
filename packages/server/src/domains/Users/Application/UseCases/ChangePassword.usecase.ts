@@ -28,12 +28,15 @@ export class ChangePassword implements IUseCase<void> {
 
     if (!user) throw new AppError('No se puede validar el usuario');
 
-    try {
-      await this.usersRepository.changePassword({
+    // El repositorio devuelve null si no actualizó ninguna fila.
+    const result = await this.usersRepository
+      .changePassword({
         password: getCryptedPassword(validPassword),
         requestContext,
-      });
-    } catch {
+      })
+      .catch(() => null);
+
+    if (result === null) {
       throw new AppError('No se pudo cambiar la constraseña');
     }
   }

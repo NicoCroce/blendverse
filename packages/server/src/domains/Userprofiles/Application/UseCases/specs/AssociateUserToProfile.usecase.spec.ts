@@ -77,6 +77,19 @@ describe('AssociateUserToProfile UseCase', () => {
     );
   });
 
+  it('should throw AppError when the existing profile could not be replaced', async () => {
+    const existing = Userprofile.create({ id: 5, id_usuario: 1, id_perfil: 2 });
+    vi.mocked(executeUseCase).mockResolvedValueOnce([existing]);
+    mockRepo.updateUserprofile.mockResolvedValueOnce(null);
+
+    await expect(
+      useCase.execute({
+        input: { userId: 1, profileId: 99 },
+        requestContext: mockRequestContext,
+      }),
+    ).rejects.toThrow('No se pudo asociar el perfil al usuario');
+  });
+
   it('should NOT update when profileId is the same as existing', async () => {
     const existing = Userprofile.create({
       id: 5,

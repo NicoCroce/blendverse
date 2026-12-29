@@ -48,10 +48,14 @@ export class AssociateUserToProfile implements IUseCase<void> {
           id_usuario: userId,
           id_perfil: profileId,
         });
-        await this.userprofilesRepository.updateUserprofile({
+        const updated = await this.userprofilesRepository.updateUserprofile({
           userprofile: updatedProfile,
           requestContext,
         });
+
+        if (!updated) {
+          throw new AppError('No se pudo asociar el perfil al usuario');
+        }
       }
     } else {
       // Si no tiene un perfil asignado, crear una nueva relación
