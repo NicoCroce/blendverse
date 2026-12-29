@@ -98,6 +98,24 @@ describe('ChangePassword usecase', () => {
     ).rejects.toThrow('No se pudo cambiar la constraseña');
   });
 
+  it('throws AppError when the repository saved nothing', async () => {
+    vi.mocked(executeUseCase).mockResolvedValue(validUser as never);
+
+    const repository = { changePassword: vi.fn().mockResolvedValue(null) };
+    const useCase = new ChangePassword(repository as never, {} as never);
+
+    await expect(
+      useCase.execute({
+        input: {
+          password: 'old',
+          newPassword: 'new12345',
+          rePassword: 'new12345',
+        },
+        requestContext,
+      }),
+    ).rejects.toThrow('No se pudo cambiar la constraseña');
+  });
+
   it.each(['', '1234567'])(
     'rechaza con 400 la contraseña corta "%s" sin guardarla',
     async (newPassword) => {

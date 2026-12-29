@@ -17,6 +17,8 @@ export class Login implements IUseCase<IExecuteResponse> {
       useCase: this._validateUserPassword,
       input,
       requestContext,
+      // La contraseña no puede quedar escrita en los registros.
+      inputLog: { mail: input.mail },
     });
 
     const {
