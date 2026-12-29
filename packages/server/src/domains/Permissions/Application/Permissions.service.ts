@@ -4,7 +4,7 @@ import {
   GetPermissionsByUser,
   GetRoleByUser,
   GetRoles,
-} from '.';
+} from './UseCases';
 import { Permissions, Roles } from '../Domain';
 import {
   IGetPermissions as IGetPermissionsInput,

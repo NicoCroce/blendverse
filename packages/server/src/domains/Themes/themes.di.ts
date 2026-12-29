@@ -1,9 +1,7 @@
 import { asClass } from 'awilix';
 import { ThemesService, GetAllThemes, GetTheme } from './Application';
-import {
-  ThemesController,
-  ThemesRepositoryImplementation,
-} from './Infrastructure';
+import { ThemesController } from './Infrastructure/Controllers';
+import { ThemesRepositoryImplementation } from './Infrastructure/Database';
 import { container } from '@server/Infrastructure/di/Container';
 
 export const themeApp = {

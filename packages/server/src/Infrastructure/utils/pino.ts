@@ -1,4 +1,4 @@
-import { RequestContext } from '@server/Application';
+import { RequestContext } from '@server/Application/Entities';
 import pino, { Bindings } from 'pino';
 
 const PINO_LEVEL = process.env.PINO_LEVEL || 'error';

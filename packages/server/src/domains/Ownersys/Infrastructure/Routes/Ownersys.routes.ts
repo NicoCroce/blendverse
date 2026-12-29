@@ -1,4 +1,4 @@
-import { ownersysController } from '../..';
+import { ownersysController } from '../../ownersys.di';
 
 export const OwnersysRoutes = () => {
   const { updateTheme, getOwnerTheme, getOwnersys } = ownersysController();

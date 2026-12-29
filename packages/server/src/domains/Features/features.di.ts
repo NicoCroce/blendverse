@@ -9,10 +9,8 @@ import {
   IsUserFeatureEnabled,
   SetFeatureEmployees,
 } from './Application';
-import {
-  FeaturesController,
-  FeaturesRepositoryImplementation,
-} from './Infrastructure';
+import { FeaturesController } from './Infrastructure/Controllers';
+import { FeaturesRepositoryImplementation } from './Infrastructure/Database';
 
 export const featuresApp = {
   featuresRepository: asClass(FeaturesRepositoryImplementation),

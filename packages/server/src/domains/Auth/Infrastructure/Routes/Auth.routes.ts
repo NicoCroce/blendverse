@@ -1,4 +1,4 @@
-import { authController } from '../..';
+import { authController } from '../../auth.di';
 
 export const AuthRoutes = () => {
   const { login, logout, restorePassword, renewPasswordAuth } =

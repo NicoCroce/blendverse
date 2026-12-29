@@ -1,9 +1,7 @@
 import { asClass } from 'awilix';
 import { UsersService } from './Application';
-import {
-  UsersController,
-  UsersRepositoryImplementation,
-} from './Infrastructure';
+import { UsersController } from './Infrastructure/Controllers';
+import { UsersRepositoryImplementation } from './Infrastructure/Database';
 import {
   GetUsers,
   GetUser,
