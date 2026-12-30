@@ -41,7 +41,7 @@ En los repositorios con arquitectura blendverse, desde su raíz y con el Node de
 
 Puertos (server / app), sin repetir: gestDoc 5500/5173, macro-e-commerce 5501/5174, macrogest-core 5502/5175, backoffice 5600/5273, blendverse 5503/5176. La fuente es `puertos` en `ai-kit/repos.json`.
 
-Todo junto: `./menu 9` en el contenedor, o `./menu 9 <producto...>`. Sin `.env.pruebas` usa el `.env`, que llega a producción: para probar, comprobar antes que exista.
+Todo junto: `./menu 10` en el contenedor, o `./menu 10 <producto...>`. Sin `.env.pruebas` usa el `.env`, que llega a producción: para probar, comprobar antes que exista.
 
 1. `pnpm server:dev` **no sirve para probar**: abre un túnel a la base de producción.
 2. **No hay una base local armada ni usuarios de prueba.** `with-local-db.mjs` necesita `packages/server/.env.pruebas`; si falta, se le pide al responsable. Las URL de servicios van a `localhost` (`CORE_BASE_URL` no puede quedar vacía): la tienda crea los pedidos en `CORE_BASE_URL`, así que probarla requiere un `macrogest-core` local.
@@ -60,4 +60,4 @@ En `macro-ui`: `pnpm tsc` y `pnpm build`.
 1. Los repositorios están en GitHub. Los PR se abren con `gh`.
 2. Ningún repositorio tiene CI: los controles se corren en local y su resultado va en el PR.
 3. Mergear a la rama principal no despliega nada.
-4. **gestDoc**, **macrogest-core** y **macro-e-commerce** se despliegan con `./menu 10` en el contenedor, que corre el `scripts/deploy.sh` de cada uno (tiene `--dry-run` y `rollback`). **backoffice** no tiene script: lo hace el responsable.
+4. **gestDoc**, **macrogest-core** y **macro-e-commerce** se despliegan con `./menu 11` en el contenedor, que corre el `scripts/deploy.sh` de cada uno (tiene `--dry-run` y `rollback`). **backoffice** no tiene script: lo hace el responsable.

@@ -18,7 +18,7 @@ Entrada: $ARGUMENTS
    - **Está:** las propuestas van en su carpeta `Features/`, aunque la sesión esté abierta dentro de un repositorio.
    - **No está (repositorio clonado solo):** `Features/` va en la raíz del repositorio. Lo que haga falta en otros no se toca: se anota en la propuesta como «pendiente en <repositorio>» y se avisa.
 
-3. **El repositorio tiene que tener el kit** (`.claude/ai-kit.json` en su rama principal). Si no está, parar y avisar que falta repartirlo (`./menu 6` en el contenedor).
+3. **El repositorio tiene que tener el kit** (`.claude/ai-kit.json` en su rama principal). Si no está, parar y avisar que falta repartirlo (`./menu 7` en el contenedor).
 4. **Desde el contenedor no corre el hook de edición** de los repositorios. Después de cada tarea, correr en el repositorio `node scripts/arch/audit.mjs check <archivos>` y `npx eslint <archivos>`.
 
 ## Regla de oro (manda sobre todo lo demás)
