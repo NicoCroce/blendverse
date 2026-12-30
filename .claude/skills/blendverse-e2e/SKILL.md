@@ -7,7 +7,7 @@ description: Tests end to end con Playwright en Blendverse (carpeta e2e, API tRP
 
 ## Cómo está armado
 
-- Config en `playwright.config.ts`: tests en `e2e/`, solo Chromium, `baseURL` `http://localhost:5173`.
+- Config en `playwright.config.ts`: tests en `e2e/`, solo Chromium, `baseURL` con el puerto de la app del producto.
 - Playwright levanta **solo el app** (`pnpm app:dev`). El server no corre: toda llamada a la API se simula en el test.
 - Referencia real: `e2e/auth/login.spec.ts`.
 

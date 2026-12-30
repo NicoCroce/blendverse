@@ -39,7 +39,9 @@ En los repositorios con arquitectura blendverse, desde su raíz y con el Node de
 | Prueba de humo    | `pnpm test:e2e`, solo si el flujo tiene un test                                                    |
 | Cambio en la base | Script en `scripts/sql/` (skill `blendverse-sql`). Lo corre el responsable                         |
 
-Puertos del server: gestDoc y macrogest-core 5500, macro-e-commerce 5500, backoffice 5600.
+Puertos (server / app), sin repetir: gestDoc 5500/5173, macro-e-commerce 5501/5174, macrogest-core 5502/5175, backoffice 5600/5273, blendverse 5503/5176. La fuente es `puertos` en `ai-kit/repos.json`.
+
+Todo junto: `./menu 9` en el contenedor, o `./menu 9 <producto...>`. Sin `.env.pruebas` usa el `.env`, que llega a producción: para probar, comprobar antes que exista.
 
 1. `pnpm server:dev` **no sirve para probar**: abre un túnel a la base de producción.
 2. **No hay una base local armada ni usuarios de prueba.** `with-local-db.mjs` necesita `packages/server/.env.pruebas`; si falta, se le pide al responsable. Las URL de servicios van a `localhost` (`CORE_BASE_URL` no puede quedar vacía): la tienda crea los pedidos en `CORE_BASE_URL`, así que probarla requiere un `macrogest-core` local.
