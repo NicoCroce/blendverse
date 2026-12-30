@@ -60,4 +60,4 @@ En `macro-ui`: `pnpm tsc` y `pnpm build`.
 1. Los repositorios están en GitHub. Los PR se abren con `gh`.
 2. Ningún repositorio tiene CI: los controles se corren en local y su resultado va en el PR.
 3. Mergear a la rama principal no despliega nada.
-4. **gestDoc** se despliega con `scripts/deploy.sh` (tiene `--dry-run` y `rollback`). El resto no tiene el procedimiento documentado: lo hace el responsable.
+4. **gestDoc**, **macrogest-core** y **macro-e-commerce** se despliegan con `./menu 10` en el contenedor, que corre el `scripts/deploy.sh` de cada uno (tiene `--dry-run` y `rollback`). **backoffice** no tiene script: lo hace el responsable.
